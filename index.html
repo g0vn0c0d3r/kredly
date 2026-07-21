@@ -109,15 +109,11 @@
         padding: 34px 0 22px;
       }
 
-      .hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 0.95fr) minmax(340px, 0.7fr);
-        gap: 24px;
-        align-items: start;
-      }
-
-      .hero-copy {
-        padding: 24px 0 0;
+      .hero-banner {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(180deg, #ffffff 0%, #eef3f8 100%);
+        padding: 34px;
       }
 
       .eyebrow {
@@ -147,81 +143,31 @@
         line-height: 1.6;
       }
 
-      .quick-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 24px;
-      }
-
-      .pill {
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--body);
-        padding: 10px 13px;
-        font-size: 14px;
-        font-weight: 700;
-      }
-
-      .panel {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--surface);
-        box-shadow: 0 18px 38px rgb(20 35 60 / 8%);
-      }
-
-      .finder {
-        padding: 18px;
-      }
-
-      .finder h2 {
-        margin: 0;
-        font-size: 20px;
-      }
-
-      .finder p {
-        margin: 6px 0 0;
-        color: var(--muted);
-        line-height: 1.5;
-      }
-
-      .field-grid {
+      .hero-points {
         display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
-        margin-top: 16px;
+        margin-top: 26px;
       }
 
-      label {
-        display: grid;
-        gap: 7px;
-        color: var(--body);
-        font-size: 12px;
-        font-weight: 800;
-        text-transform: uppercase;
-      }
-
-      select {
-        width: 100%;
-        min-height: 48px;
+      .hero-point {
         border: 1px solid var(--line);
         border-radius: 8px;
-        background: var(--surface);
-        color: var(--ink);
-        padding: 0 12px;
-        font: inherit;
-        font-size: 15px;
+        background: rgb(255 255 255 / 72%);
+        padding: 14px;
       }
 
-      .primary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 48px;
-        border-radius: 8px;
-        background: var(--ink);
-        color: white;
-        font-weight: 800;
+      .hero-point strong {
+        display: block;
+        font-size: 14px;
+      }
+
+      .hero-point span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
       }
 
       .section {
@@ -371,7 +317,7 @@
       }
 
       @media (max-width: 900px) {
-        .hero-grid,
+        .hero-points,
         .grid-3,
         .grid-4,
         .trust-strip,
@@ -411,59 +357,27 @@
 
       <main>
         <section class="shell hero">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <span class="eyebrow">Global finance, local markets (глобальные финансы, локальные рынки)</span>
-              <h1>Find financial products by country, language, and task.</h1>
-              <p class="lead">
-                Kredly connects local financial markets with global tools: loans, cards, accounts,
-                companies, money transfers, currencies, calculators, and guides.
-              </p>
-              <div class="quick-row" aria-label="Popular entries">
-                <a class="pill" href="/es-mx/">Mexico Spanish (Мексика на испанском)</a>
-                <a class="pill" href="/es-co/">Colombia Spanish (Колумбия на испанском)</a>
-                <a class="pill" href="/en/money-transfers/us-to-mx/">USA to Mexico (США в Мексику)</a>
-                <a class="pill" href="/en/currency-converter/usd-to-mxn/">USD to MXN (доллар в песо)</a>
+          <div class="hero-banner">
+            <span class="eyebrow">Global finance, local markets (глобальные финансы, локальные рынки)</span>
+            <h1>Global financial products, local markets.</h1>
+            <p class="lead">
+              Kredly helps people compare financial products, companies, currencies,
+              and money transfers across countries and languages.
+            </p>
+            <div class="hero-points" aria-label="Kredly scope">
+              <div class="hero-point">
+                <strong>Countries (страны)</strong>
+                <span>Local markets with their own products, companies, rules, and languages.</span>
+              </div>
+              <div class="hero-point">
+                <strong>Products (продукты)</strong>
+                <span>Loans, cards, accounts, mortgages, insurance, investments, and more.</span>
+              </div>
+              <div class="hero-point">
+                <strong>Global tools (глобальные инструменты)</strong>
+                <span>Currency conversion, exchange rates, and cross-border money transfers.</span>
               </div>
             </div>
-
-            <aside class="panel finder" aria-label="Find a financial product">
-              <h2>Start with your market</h2>
-              <p>Choose where the financial product is used, then choose the task.</p>
-              <div class="field-grid">
-                <label>
-                  Country
-                  <select>
-                    <option>Mexico (Мексика)</option>
-                    <option>Colombia (Колумбия)</option>
-                    <option>Peru (Перу)</option>
-                    <option>Chile (Чили)</option>
-                    <option>Argentina (Аргентина)</option>
-                    <option>United States (США)</option>
-                    <option>Canada (Канада)</option>
-                  </select>
-                </label>
-                <label>
-                  Language
-                  <select>
-                    <option>Spanish (испанский)</option>
-                    <option>English (английский)</option>
-                    <option>French (французский)</option>
-                  </select>
-                </label>
-                <label>
-                  Task
-                  <select>
-                    <option>Loans (кредиты)</option>
-                    <option>Cards (карты)</option>
-                    <option>Accounts (счета)</option>
-                    <option>Money transfers (денежные переводы)</option>
-                    <option>Currency exchange (обмен валют)</option>
-                  </select>
-                </label>
-                <a class="primary" href="/es-mx/prestamos/">Explore market</a>
-              </div>
-            </aside>
           </div>
         </section>
 

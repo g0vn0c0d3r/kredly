@@ -32,11 +32,10 @@ HOME PAGE /
 │   └── Language                   EN / ES / FR
 │
 ├── HERO
-│   ├── headline                   Find financial products by country
-│   ├── country selector           выбор страны
-│   ├── product selector           кредит, карта, счет, страховка
-│   ├── language selector          выбор языка
-│   └── CTA                        Compare products
+│   ├── banner                     позиционирующий баннер
+│   ├── headline                   Global financial products, local markets
+│   ├── short text                 что такое Kredly
+│   └── popular links              несколько популярных входов без форм
 │
 ├── COUNTRIES / MARKETS
 │   ├── Mexico                     /es-mx/ + /en-mx/
@@ -97,7 +96,8 @@ HEADER
 компании, переводы, валюты и гайды.
 
 HERO
-Главный диспетчер. Пользователь выбирает страну, язык и финансовую задачу.
+Позиционирующий баннер. Без форм, калькуляторов и селекторов. Он объясняет,
+что Kredly соединяет страны, продукты, компании, валюты и денежные переводы.
 
 COUNTRIES / MARKETS
 Входы в локальные рынки. Один рынок может иметь несколько языковых версий.
