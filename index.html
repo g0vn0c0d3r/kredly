@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kredly Architecture Map</title>
+    <title>Kredly Architecture Scheme</title>
     <style>
       :root {
         color-scheme: light;
@@ -11,6 +11,9 @@
         --ink: #172033;
         --muted: #657086;
         --line: #d9deea;
+        --global: #eef5ff;
+        --market: #f1fbf5;
+        --note: #fff8e8;
       }
 
       * {
@@ -48,31 +51,171 @@
 
       .frame {
         margin-top: 18px;
-        overflow: auto;
         border: 1px solid var(--line);
         border-radius: 10px;
         background: white;
         box-shadow: 0 16px 36px rgb(20 30 55 / 8%);
+        padding: 20px;
       }
 
-      img {
-        display: block;
-        width: 100%;
-        min-width: 1120px;
-        height: auto;
+      .scheme {
+        display: grid;
+        gap: 18px;
+      }
+
+      .root {
+        margin: 0 auto;
+        width: min(520px, 100%);
+        border-radius: 12px;
+        background: var(--ink);
+        color: white;
+        padding: 22px;
+        text-align: center;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .layer {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+      }
+
+      .global {
+        background: var(--global);
+      }
+
+      .market {
+        background: var(--market);
+      }
+
+      .box {
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        padding: 14px;
+      }
+
+      .note {
+        background: var(--note);
+      }
+
+      h2,
+      h3 {
+        margin: 0 0 8px;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+
+      code {
+        font-family: Menlo, Consolas, monospace;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
     <main>
       <header>
-        <h1>Kredly Architecture Map</h1>
+        <h1>Kredly Architecture Scheme</h1>
         <p>Глобальный слой, локальные рынки, языковые версии и канонические связи.</p>
       </header>
       <div class="frame">
-        <img src="kredly-global-architecture.svg" alt="Kredly global architecture map" />
+        <section class="scheme" aria-label="Kredly architecture scheme">
+          <div class="root">
+            <h2>Kredly /</h2>
+            <p>Главная-диспетчер: выбор рынка, задачи или глобального продукта.</p>
+          </div>
+
+          <div class="split">
+            <article class="layer global">
+              <h2>GLOBAL LAYER</h2>
+              <p>Глобальный слой: над странами или между странами.</p>
+
+              <div class="box">
+                <h3>Global locales</h3>
+                <p><code>/en/</code> English (английский)</p>
+                <p><code>/es/</code> Spanish (испанский)</p>
+                <p><code>/pt/</code> Portuguese (португальский)</p>
+              </div>
+
+              <div class="box">
+                <h3>Global sections</h3>
+                <ul>
+                  <li><code>/en/money-transfers/</code> Money transfers (денежные переводы)</li>
+                  <li><code>/en/currency-converter/</code> Currency converter (валютный конвертер)</li>
+                  <li><code>/en/countries/</code> Countries (страны)</li>
+                  <li><code>/en/companies/</code> Companies (компании)</li>
+                  <li><code>/en/calculators/</code> Calculators (калькуляторы)</li>
+                  <li><code>/en/guides/</code> Guides (гайды)</li>
+                </ul>
+              </div>
+
+              <div class="box note">
+                <h3>Transfer canonical</h3>
+                <p><code>/en/money-transfers/united-states-to-mexico/</code></p>
+              </div>
+            </article>
+
+            <article class="layer market">
+              <h2>MARKET LAYER</h2>
+              <p>Локальные финансовые рынки внутри конкретной страны.</p>
+
+              <div class="box">
+                <h3>Mexico market (рынок Мексики)</h3>
+                <p><code>/es-mx/</code> Spanish in Mexico (испанский в Мексике)</p>
+                <p><code>/en-mx/</code> English in Mexico (английский в Мексике)</p>
+                <ul>
+                  <li>Loans (кредиты)</li>
+                  <li>Cards (карты)</li>
+                  <li>Accounts (счета)</li>
+                  <li>Companies (компании)</li>
+                  <li>Calculators (калькуляторы)</li>
+                  <li>Guides (гайды)</li>
+                </ul>
+              </div>
+
+              <div class="box">
+                <h3>Brazil market (рынок Бразилии)</h3>
+                <p><code>/pt-br/</code> Portuguese in Brazil (португальский в Бразилии)</p>
+                <p><code>/en-br/</code> English in Brazil (английский в Бразилии)</p>
+                <ul>
+                  <li>Personal loan (персональный кредит)</li>
+                  <li>Negativado (кредит для плохой истории)</li>
+                  <li>Consignado (кредит с удержанием из зарплаты/пенсии)</li>
+                  <li>FGTS, MEI, Pix</li>
+                </ul>
+              </div>
+
+              <div class="box">
+                <h3>United States market (рынок США)</h3>
+                <p><code>/en-us/</code> English in USA (английский в США)</p>
+                <p><code>/es-us/</code> Spanish in USA (испанский в США)</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="box note">
+            <h3>Rules</h3>
+            <p><strong>GLOBAL</strong> = между странами или над странами.</p>
+            <p><strong>MARKET</strong> = локальные финансовые продукты внутри одной страны.</p>
+            <p><strong>LANGUAGE</strong> = версия одного рынка, а не отдельный рынок.</p>
+          </div>
+        </section>
       </div>
     </main>
   </body>
 </html>
-
