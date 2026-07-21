@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kredly Architecture Map</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f7fb;
+        --ink: #172033;
+        --muted: #657086;
+        --line: #d9deea;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      main {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      header {
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .frame {
+        margin-top: 18px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 16px 36px rgb(20 30 55 / 8%);
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        min-width: 1120px;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Kredly Architecture Map</h1>
+        <p>Глобальный слой, локальные рынки, языковые версии и канонические связи.</p>
+      </header>
+      <div class="frame">
+        <img src="kredly-global-architecture.svg" alt="Kredly global architecture map" />
+      </div>
+    </main>
+  </body>
+</html>
+
