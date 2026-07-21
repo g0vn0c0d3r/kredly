@@ -1,0 +1,1267 @@
+Рекомендация в одной схеме
+
+Kredly должен состоять из трёх слоёв:
+
+KREDLY
+│
+├── 1. ГЛОБАЛЬНЫЙ СЛОЙ
+│   ├── Страны и рынки
+│   ├── Денежные переводы
+│   ├── Курсы валют
+│   ├── Глобальные финансовые компании
+│   ├── Универсальные калькуляторы
+│   └── Глобальные гайды
+│
+├── 2. ЛОКАЛЬНЫЕ РЫНКИ
+│   ├── США
+│   ├── Мексика
+│   ├── Бразилия
+│   ├── Канада
+│   └── Другие страны
+│
+│   Внутри каждой страны:
+│   ├── Кредиты и займы
+│   ├── Карты
+│   ├── Счета и вклады
+│   ├── Ипотека
+│   ├── Страхование
+│   ├── Инвестиции
+│   ├── Платежи и кошельки
+│   ├── Компании
+│   ├── Калькуляторы
+│   └── Гайды
+│
+└── 3. CROSS-BORDER СЛОЙ
+    ├── США → Мексика
+    ├── Мексика → США
+    ├── США → Бразилия
+    ├── USD → MXN
+    ├── USD → BRL
+    └── Международные провайдеры
+
+Главное правило:
+
+Продукт зависит от места жительства
+→ находится внутри страны.
+Продукт связывает две страны
+→ находится в cross-border разделе.
+Продукт не зависит от страны
+→ находится в глобальном разделе.
+
+⸻
+
+1. Что должно находиться на главной
+
+Главная — это не огромная свалка всех финансовых продуктов. Это маршрутизатор пользователя.
+
+KREDLY.CO
+│
+├── Выбрать страну
+│   ├── Mexico
+│   ├── Brazil
+│   ├── United States
+│   ├── Canada
+│   └── All markets
+│
+├── Выбрать финансовую задачу
+│   ├── Получить кредит
+│   ├── Найти карту
+│   ├── Открыть счёт
+│   ├── Купить страховку
+│   └── Выбрать страну для этого продукта
+│
+├── Отправить деньги
+│   ├── Откуда
+│   ├── Куда
+│   ├── Сумма
+│   └── Сравнить провайдеров
+│
+├── Конвертировать валюту
+│   ├── USD
+│   ├── MXN
+│   └── Рассчитать
+│
+├── Популярные направления
+│   ├── США → Мексика
+│   ├── США → Индия
+│   ├── США → Бразилия
+│   └── Великобритания → Европа
+│
+├── Популярные финансовые компании
+│   ├── Wise
+│   ├── Western Union
+│   ├── BBVA
+│   ├── Santander
+│   └── Nubank
+│
+├── Калькуляторы
+│   ├── Валютный конвертер
+│   ├── Сложный процент
+│   ├── Калькулятор накоплений
+│   └── Комиссия перевода
+│
+└── Гайды и доверие
+    ├── Методология
+    ├── Как Kredly сравнивает продукты
+    ├── Редакционная политика
+    └── Affiliate disclosure
+
+Главное меню
+
+Countries
+Money Transfers
+Currencies
+Companies
+Calculators
+Guides
+
+Отдельный глобальный пункт Loans я бы не делал.
+
+На главной может быть кнопка «Найти кредит», но после нажатия пользователь сначала выбирает рынок:
+
+Найти кредит
+    ↓
+Где вы живёте?
+    ↓
+Mexico
+    ↓
+/es-mx/prestamos/
+
+Не существует одного глобального коммерческого кредита, который одинаково доступен пользователям всего мира.
+
+⸻
+
+2. Глобальное, локальное и cross-border
+
+Раздел	Тип	Где находится
+Страны и рынки	Глобальный	На главной
+Кредиты и займы	Локальный	Внутри конкретной страны
+Кредитные карты	Локальный	Внутри конкретной страны
+Счета и вклады	Локальный	Внутри конкретной страны
+Ипотека	Локальный	Внутри конкретной страны
+Страхование	Локальный	Внутри конкретной страны
+Инвестиции	Локальный	Внутри конкретной страны
+Электронные кошельки и Pix	Локальный	Внутри конкретной страны
+Денежные переводы	Cross-border	Между страной отправления и получения
+Валютные пары	Глобальный	Между двумя валютами
+Глобальные компании	Глобальный	Общая информация о международной группе
+Локальные компании	Локальный	Услуги бренда в конкретной стране
+Сложный процент	Глобальный	Универсальный калькулятор
+Кредитный калькулятор	Локальный	Внутри конкретной страны
+Ипотечный калькулятор	Локальный	Внутри конкретной страны
+Общие финансовые гайды	Глобальный	Глобальный языковой раздел
+Гайды про Buró, FGTS, Pix	Локальный	В соответствующей стране
+
+⸻
+
+3. Что сейчас уже есть на Kredly
+
+Аудит выполнен по состоянию на 21 июля 2026 года.
+
+Сейчас Kredly — это преимущественно сервис сравнения:
+
+Денежные переводы
++
+Курсы валют
++
+Финансовые гайды
++
+Методология и trust-контент
+
+На индексируемой странице перевода уже присутствуют:
+
+* сравнение провайдеров;
+* сортировка по сумме, которую получит адресат;
+* комиссии;
+* курсовая наценка;
+* скорость перевода;
+* популярные суммы;
+* валютный график;
+* FAQ;
+* методология расчёта.
+
+Например, страница перевода в Швейцарию сравнивает предложения для отправителя из США, который платит в USD. Это важный момент: страна отправителя уже влияет на данные, но пока не отражена в URL.  
+
+У сайта также подтверждены гайды по устройству международных переводов, FX markup и крупным переводам, а внутри материалов присутствуют ссылки на валютный конвертер, методологию, safety-контент и affiliate disclosure.  
+
+Подтверждённая текущая структура
+
+KREDLY СЕЙЧАС
+│
+└── /en/
+    │
+    ├── send-money/
+    │   └── to-{country-code}/
+    │       Пример: to-ch/
+    │
+    ├── currency-converter/
+    │   └── Валютный конвертер
+    │
+    ├── guides/
+    │   ├── how-money-transfers-work/
+    │   ├── fx-markup/
+    │   ├── large-transfers/
+    │   └── transfer-safety/
+    │
+    ├── methodology/
+    └── affiliate-disclosure/
+
+Что уже сделано хорошо
+
+СОХРАНИТЬ
+│
+├── Механизм сравнения провайдеров
+├── Ранжирование по конечной выплате
+├── Данные о комиссиях и курсах
+├── Популярные суммы
+├── Валютные графики
+├── FAQ
+├── Methodology
+├── Affiliate disclosure
+├── Safety guides
+└── Editorial guides
+
+Главная проблема текущей архитектуры
+
+/en/send-money/to-ch/
+
+означает только:
+
+Язык: English
+Получатель: Switzerland
+
+Но фактически страница рассчитана на:
+
+Отправитель: United States
+Валюта отправления: USD
+Получатель: Switzerland
+
+При глобальном масштабировании потребуются разные страницы:
+
+США → Швейцария
+Канада → Швейцария
+Великобритания → Швейцария
+Мексика → Швейцария
+Бразилия → Швейцария
+
+Поэтому страна отправления должна стать частью адреса страницы.
+
+⸻
+
+4. Страна и язык
+
+Язык и рынок — разные сущности:
+
+Рынок: United States
+Язык: English
+Рынок: United States
+Язык: Español
+Рынок: Mexico
+Язык: Español
+Рынок: Mexico
+Язык: English
+
+Рекомендуемая структура:
+
+/                  Глобальный выбор страны и языка
+/en/               Глобальный английский контент
+/es/               Глобальный испанский контент
+/pt/               Глобальный португальский контент
+/en-us/            США на английском
+/es-us/            США на испанском
+/es-mx/            Мексика на испанском
+/en-mx/            Мексика на английском
+/pt-br/            Бразилия на португальском
+/en-br/            Бразилия на английском, если будет спрос
+/en-ca/            Канада на английском
+/fr-ca/            Канада на французском
+
+Разница между глобальным и локальным языковым разделом
+
+/en/
+├── Общие гайды
+├── Валютные пары
+├── Глобальные компании
+├── Глобальные калькуляторы
+└── Выбор рынка
+/en-us/
+├── Кредиты в США
+├── Карты в США
+├── Банки США
+├── Страхование в США
+└── Переводы из США
+
+Нельзя делать одинаковые страницы кредитов одновременно в /en/ и /en-us/.
+
+/en/loans/ может объяснять, что такое personal loan и предлагать выбрать страну. Коммерческие предложения должны находиться в /en-us/loans/, /en-ca/loans/ и других рыночных разделах.
+
+Google рекомендует отдельные URL для языковых и региональных версий, hreflang между соответствующими страницами и явный переключатель языка и региона. Автоматическая подмена контента или жёсткий редирект только по IP могут помешать обходу региональных версий.  
+
+⸻
+
+5. Стандартный состав продуктов внутри страны
+
+ЛОКАЛЬНЫЙ РЫНОК
+│
+├── 1. КРЕДИТЫ И ФИНАНСИРОВАНИЕ
+│   ├── Персональные кредиты
+│   ├── Онлайн-займы
+│   ├── Краткосрочные займы
+│   ├── Автокредиты
+│   ├── Образовательные кредиты
+│   └── Локальные разновидности
+│
+├── 2. КАРТЫ
+│   ├── Кредитные
+│   ├── Дебетовые
+│   ├── Предоплаченные
+│   ├── Обеспеченные
+│   └── Карты без комиссии
+│
+├── 3. СЧЕТА, СБЕРЕЖЕНИЯ И ВКЛАДЫ
+│   ├── Текущие счета
+│   ├── Цифровые счета
+│   ├── Сберегательные счета
+│   └── Срочные вклады
+│
+├── 4. ИПОТЕКА И ЖИЛИЩНОЕ ФИНАНСИРОВАНИЕ
+│
+├── 5. СТРАХОВАНИЕ
+│   ├── Авто
+│   ├── Здоровье
+│   ├── Жизнь
+│   ├── Жильё
+│   └── Путешествия
+│
+├── 6. ИНВЕСТИЦИИ И ПЕНСИОННЫЕ ПРОДУКТЫ
+│
+├── 7. ПЛАТЕЖИ И КОШЕЛЬКИ
+│   ├── Электронные кошельки
+│   ├── Платёжные приложения
+│   ├── Локальные платёжные системы
+│   └── Обмен валют
+│
+├── 8. БИЗНЕС-ФИНАНСЫ — ПОЗЖЕ
+│   ├── Кредиты бизнесу
+│   ├── Счета для бизнеса
+│   └── Эквайринг
+│
+└── ОБСЛУЖИВАЮЩИЕ РАЗДЕЛЫ
+    ├── Компании
+    ├── Калькуляторы
+    ├── Сравнения
+    ├── Отзывы
+    ├── Гайды
+    └── Денежные переводы в страну и из страны
+
+Отзывы не должны создавать параллельную копию сайта. Основной отзыв о компании размещается на странице компании либо в дочернем разделе этой компании.
+
+⸻
+
+6. Структура Мексики
+
+/es-mx/
+│
+├── prestamos/
+│   ├── personales/
+│   ├── en-linea/
+│   ├── rapidos/
+│   ├── sin-buro/
+│   ├── mal-historial-crediticio/
+│   ├── de-nomina/
+│   ├── solo-con-ine/
+│   ├── para-autonomos/
+│   └── automotrices/
+│
+├── tarjetas/
+│   ├── credito/
+│   ├── debito/
+│   ├── sin-anualidad/
+│   ├── garantizadas/
+│   ├── recompensas/
+│   └── para-mal-historial/
+│
+├── cuentas-y-ahorro/
+│   ├── cuentas-bancarias/
+│   ├── cuentas-digitales/
+│   ├── cuentas-de-ahorro/
+│   ├── depositos/
+│   └── pagares/
+│
+├── hipotecas/
+│   ├── comparar/
+│   ├── bancos/
+│   └── refinanciamiento/
+│
+├── seguros/
+│   ├── auto/
+│   ├── salud/
+│   ├── vida/
+│   ├── hogar/
+│   └── viaje/
+│
+├── inversiones-y-retiro/
+│   ├── plataformas-de-inversion/
+│   ├── fondos/
+│   └── afores/
+│
+├── pagos-y-cambio/
+│   ├── billeteras-digitales/
+│   ├── cuentas-de-pago/
+│   └── casas-de-cambio/
+│
+├── empresas/
+│   ├── bancos/
+│   ├── prestamistas/
+│   ├── aseguradoras/
+│   ├── fintech/
+│   └── casas-de-cambio/
+│
+├── calculadoras/
+│   ├── prestamo-personal/
+│   ├── tarjeta-de-credito/
+│   ├── hipoteca/
+│   ├── ahorro/
+│   └── deposito/
+│
+├── transferencias/
+│   ├── enviar-desde-mexico/
+│   └── recibir-en-mexico/
+│
+└── guias/
+    ├── como-funciona-el-buro-de-credito/
+    ├── como-elegir-un-prestamo/
+    ├── como-verificar-una-app-de-prestamos/
+    ├── como-abrir-una-cuenta/
+    └── como-elegir-una-tarjeta/
+
+Главная страница Мексики
+
+MÉXICO
+│
+├── Что вам нужно?
+│   ├── Préstamo
+│   ├── Tarjeta
+│   ├── Cuenta
+│   ├── Seguro
+│   ├── Hipoteca
+│   └── Transferencia
+│
+├── Популярные категории
+│   ├── Préstamos en línea
+│   ├── Préstamos sin Buró
+│   ├── Tarjetas sin anualidad
+│   └── Cuentas digitales
+│
+├── Сравнение предложений
+│
+├── Компании
+│   ├── Bancos
+│   ├── Prestamistas
+│   └── Aseguradoras
+│
+├── Калькуляторы
+│
+├── Переводы
+│   ├── США → Мексика
+│   └── Мексика → США
+│
+└── Гайды по Мексике
+
+⸻
+
+7. Структура Бразилии
+
+Бразильскую структуру нельзя делать буквальным переводом мексиканской.
+
+/pt-br/
+│
+├── emprestimos/
+│   ├── pessoal/
+│   ├── online/
+│   ├── rapido/
+│   ├── para-negativado/
+│   │
+│   ├── consignado/
+│   │   ├── inss/
+│   │   ├── servidor-publico/
+│   │   ├── clt/
+│   │   └── privado/
+│   │
+│   ├── antecipacao-fgts/
+│   ├── para-mei/
+│   ├── para-autonomo/
+│   ├── via-pix/
+│   ├── com-garantia/
+│   ├── com-garantia-de-veiculo/
+│   └── financiamento-de-veiculos/
+│
+├── cartoes/
+│   ├── credito/
+│   ├── debito/
+│   ├── sem-anuidade/
+│   ├── para-negativado/
+│   ├── consignado/
+│   ├── cashback/
+│   └── pre-pago/
+│
+├── contas-e-poupanca/
+│   ├── conta-corrente/
+│   ├── conta-digital/
+│   ├── poupanca/
+│   ├── cdb/
+│   └── depositos/
+│
+├── financiamento-imobiliario/
+│   ├── comparar/
+│   ├── bancos/
+│   └── refinanciamento/
+│
+├── seguros/
+│   ├── auto/
+│   ├── saude/
+│   ├── vida/
+│   ├── residencial/
+│   └── viagem/
+│
+├── investimentos-e-previdencia/
+│   ├── corretoras/
+│   ├── renda-fixa/
+│   ├── fundos/
+│   └── previdencia-privada/
+│
+├── pagamentos-e-pix/
+│   ├── contas-de-pagamento/
+│   ├── carteiras-digitais/
+│   ├── pix/
+│   └── cambio/
+│
+├── empresas/
+│   ├── bancos/
+│   ├── financeiras/
+│   ├── fintechs/
+│   ├── seguradoras/
+│   └── corretoras/
+│
+├── calculadoras/
+│   ├── emprestimo-pessoal/
+│   ├── consignado/
+│   ├── antecipacao-fgts/
+│   ├── financiamento-imobiliario/
+│   ├── cartao-de-credito/
+│   └── investimentos/
+│
+├── transferencias/
+│   ├── enviar-do-brasil/
+│   └── receber-no-brasil/
+│
+└── guias/
+    ├── como-conseguir-credito-negativado/
+    ├── como-funciona-o-consignado/
+    ├── como-antecipar-o-fgts/
+    ├── emprestimo-para-mei/
+    └── golpes-de-emprestimo-via-pix/
+
+Основное различие
+
+Мексика	Бразилия
+Buró de Crédito	Negativado
+Préstamo sin Buró	Empréstimo para negativado
+Préstamo de nómina	Consignado
+Быстрые онлайн-займы	Empréstimo via Pix
+INE и подтверждение дохода	FGTS, INSS, CLT, MEI
+Casas de cambio	Pix, contas de pagamento
+AFORE	Previdência privada
+
+Глобальная продуктовая модель может быть общей, но публичные категории и семантика должны соответствовать конкретному рынку.
+
+⸻
+
+8. Таблица продуктовой архитектуры
+
+Сущность	Тип	Каноническое расположение	Пример URL	Комментарий
+Каталог стран	Глобальный	Global locale	/en/markets/	Ведёт в market-locale
+Кредиты Мексики	Локальный	Mexico locale	/es-mx/prestamos/	Только предложения Мексики
+Личные кредиты	Локальный	Внутри продукта	/es-mx/prestamos/personales/	Сравнительная страница
+Карты Бразилии	Локальный	Brazil locale	/pt-br/cartoes/	Не перевод мексиканской версии
+Счета США	Локальный	US locale	/en-us/bank-accounts/	Условия зависят от рынка
+Страхование	Локальный	Market locale	/es-mx/seguros/auto/	Локальные компании и тарифы
+Ипотека	Локальный	Market locale	/pt-br/financiamento-imobiliario/	Локальные ставки и термины
+Инвестиции	Локальный	Market locale	/es-mx/inversiones-y-retiro/	Локальные продукты
+Перевод США → Мексика	Cross-border	Source-market locale	/en-us/money-transfers/to-mexico/	Источник — США
+Испанская версия перевода	Cross-border	Spanish US locale	/es-us/envios-de-dinero/a-mexico/	hreflang к английской
+USD → MXN	Глобальный	Global language locale	/en/currency-converter/usd-to-mxn/	Не зависит от резидентства
+Wise global	Глобальный	Global company	/en/companies/wise/	Общая информация
+Wise в Мексике	Локальный	Mexico company	/es-mx/empresas/wise/	Доступность в Мексике
+BBVA México	Локальный	Mexico company	/es-mx/empresas/bbva/	Одна каноническая страница
+Кредит BBVA	Локальный offer	Компания → продукт	/es-mx/empresas/bbva/prestamo-personal/	Детали конкретного предложения
+Сравнение кредитов	Локальный	Product locale	/es-mx/prestamos/comparar/	Сравнение офферов
+Kueski vs Nelo	Локальный	Product comparison	/es-mx/prestamos/comparar/kueski-vs-nelo/	Только при достаточном спросе
+Сложный процент	Глобальный	Global calculators	/en/calculators/compound-interest/	Формула универсальна
+Кредитный калькулятор	Локальный	Market calculators	/es-mx/calculadoras/prestamo-personal/	MXN и местные термины
+Гайд про FX markup	Глобальный	Global guides	/en/guides/fx-markup/	Уже существует
+Гайд про Buró	Локальный	Mexico guides	/es-mx/guias/como-funciona-el-buro-de-credito/	Только Мексика
+
+⸻
+
+9. Компании и бренды
+
+Внутренняя модель:
+
+ГЛОБАЛЬНАЯ ОРГАНИЗАЦИЯ
+│
+└── БРЕНД
+    │
+    ├── ЛОКАЛЬНОЕ ЮРИДИЧЕСКОЕ ЛИЦО
+    │
+    ├── ПРИСУТСТВИЕ В СТРАНЕ
+    │
+    ├── ПРОДУКТ
+    │
+    └── КОНКРЕТНОЕ ПРЕДЛОЖЕНИЕ
+
+Пример:
+
+BBVA Group
+│
+├── BBVA México
+│   ├── Personal loans
+│   ├── Credit cards
+│   ├── Accounts
+│   └── Insurance
+│
+└── BBVA Spain
+    ├── Mortgages
+    ├── Cards
+    └── Accounts
+
+Публичные URL
+
+/en/companies/bbva/
+    Глобальный профиль группы
+/es-mx/empresas/bbva/
+    Работа BBVA в Мексике
+/es-mx/empresas/bbva/prestamo-personal/
+    Конкретный мексиканский продукт
+
+Чего не должно быть
+
+/es-mx/bancos/bbva/
+/es-mx/empresas/bbva/
+/es-mx/proveedores/bbva/
+/es-mx/resenas/bbva/
+
+Это четыре конкурирующие страницы одного бренда.
+
+Как сделать правильно
+
+/es-mx/empresas/bbva/
+├── Информация о компании
+├── Лицензия и юридическое лицо
+├── Продукты
+├── Условия
+├── Рейтинг
+├── Отзывы
+├── Жалобы
+├── Плюсы и минусы
+└── Альтернативы
+
+Каталог банков:
+
+/es-mx/empresas/bancos/
+
+просто ссылается на:
+
+/es-mx/empresas/bbva/
+
+У локального бренда, который работает только в одной стране, глобальная страница не нужна:
+
+Nelo
+→ /es-mx/empresas/nelo/
+
+Не надо создавать пустую глобальную копию:
+
+/en/companies/nelo/
+
+⸻
+
+10. Денежные переводы
+
+Почему они глобальные
+
+Потому что перевод определяется двумя рынками:
+
+Страна отправления
++
+Страна получения
++
+Валюта отправления
++
+Валюта получения
++
+Способ оплаты
++
+Способ получения
+
+Почему они показываются внутри стран
+
+Пользователь на странице Мексики может хотеть:
+
+Получить деньги из США
+Отправить деньги в США
+Получить деньги из Канады
+Отправить деньги в Испанию
+
+Поэтому на странице Мексики должен быть блок переводов. Но он не создаёт дубликаты corridor pages.
+
+Схема переходов
+
+Вход через глобальный раздел
+
+/en/money-transfers/
+│
+├── From: United States
+├── To: Mexico
+└── Compare
+        ↓
+/en-us/money-transfers/to-mexico/
+
+Вход через США
+
+/en-us/
+└── Money transfers
+    └── Send money to Mexico
+            ↓
+/en-us/money-transfers/to-mexico/
+
+Вход через Мексику
+
+/es-mx/
+└── Recibir dinero en México
+    └── Desde Estados Unidos
+            ↓
+/es-us/envios-de-dinero/a-mexico/
+
+Получается:
+
+Три точки входа
+        ↓
+Одна сущность коридора USA → Mexico
+        ↓
+Один URL для каждой языково-рыночной версии
+
+Рекомендуемый URL
+
+/en-us/money-transfers/to-mexico/
+
+лучше, чем:
+
+/money-transfers/us-to-mexico/
+
+Причина:
+
+/en-us/
+├── Язык: English
+├── Рынок отправителя: United States
+└── Все предложения рассчитаны на отправителей из США
+
+Испанская версия для пользователей из США:
+
+/es-us/envios-de-dinero/a-mexico/
+
+Мексика → США:
+
+/es-mx/envios-de-dinero/a-estados-unidos/
+
+Canonical и hreflang
+
+Каждая полноценная переведённая страница должна иметь self-canonical:
+
+/en-us/money-transfers/to-mexico/
+    canonical → сама на себя
+/es-us/envios-de-dinero/a-mexico/
+    canonical → сама на себя
+
+Между ними:
+
+hreflang="en-US"
+hreflang="es-US"
+
+Не надо canonical испанской страницы направлять на английскую. Google рекомендует выбирать canonical в том же языке и использовать hreflang для языковых и региональных альтернатив.  
+
+Фильтры
+
+?amount=1000
+&payment=card
+&payout=cash
+&speed=instant
+
+Это состояния калькулятора, а не отдельные SEO-страницы.
+
+Они:
+
+не попадают в sitemap;
+не получают отдельную индексацию;
+canonical ведёт на базовый corridor URL.
+
+Отдельные страницы вроде:
+
+/en-us/money-transfers/to-mexico/cash-pickup/
+/en-us/money-transfers/to-mexico/fastest/
+
+имеет смысл создавать только при наличии отдельного спроса, данных и уникального содержания.
+
+Что делать с текущими URL
+
+Текущий URL:
+
+/en/send-money/to-ch/
+
+логично перенести на:
+
+/en-us/money-transfers/to-switzerland/
+
+через постоянный редирект, потому что текущая страница уже рассчитана на отправителей из США и USD.  
+
+⸻
+
+11. Валютные страницы
+
+Валютные пары лучше оставить в глобальных языковых разделах:
+
+/en/currency-converter/usd-to-mxn/
+/en/currency-converter/mxn-to-usd/
+/es/conversor-de-divisas/usd-a-mxn/
+/pt/conversor-de-moedas/usd-para-brl/
+
+Они отвечают на универсальный вопрос:
+
+Сколько стоит USD в MXN?
+
+Страна пользователя здесь не обязательна.
+
+Но коммерческий блок может предлагать:
+
+Отправить USD в MXN из США
+    ↓
+/en-us/money-transfers/to-mexico/
+
+Не надо создавать одинаковый валютный конвертер в каждом market-locale:
+
+/en-us/currency-converter/usd-to-mxn/
+/en-ca/currency-converter/usd-to-mxn/
+/en-mx/currency-converter/usd-to-mxn/
+
+если основное содержание страницы не отличается.
+
+⸻
+
+12. Калькуляторы
+
+Глобальные
+
+/en/calculators/
+│
+├── compound-interest/
+├── savings-goal/
+├── percentage/
+├── transfer-fee/
+└── currency-converter/
+
+Локальные
+
+/es-mx/calculadoras/
+│
+├── prestamo-personal/
+├── tarjeta-de-credito/
+├── hipoteca/
+├── deposito/
+└── seguro-de-auto/
+/pt-br/calculadoras/
+│
+├── emprestimo-pessoal/
+├── consignado/
+├── antecipacao-fgts/
+├── financiamento-imobiliario/
+└── cartao-de-credito/
+
+Локальная страница калькулятора должна содержать не только форму:
+
+Калькулятор
++
+Формула
++
+Пример расчёта
++
+Пояснение результата
++
+Локальная валюта
++
+Локальная терминология
++
+Сравнение продуктов
++
+FAQ
++
+Методология
+
+⸻
+
+13. Полная URL-архитектура
+
+Тип	Рекомендуемый URL
+Глобальная главная	/
+Глобальный английский	/en/
+Глобальный испанский	/es/
+США, английский	/en-us/
+США, испанский	/es-us/
+Мексика, испанский	/es-mx/
+Мексика, английский	/en-mx/
+Бразилия, португальский	/pt-br/
+Каталог рынков	/en/markets/
+Кредиты Мексики	/es-mx/prestamos/
+Личные кредиты Мексики	/es-mx/prestamos/personales/
+Сравнение кредитов	/es-mx/prestamos/comparar/
+Банки и компании	/es-mx/empresas/
+Страница BBVA	/es-mx/empresas/bbva/
+Продукт BBVA	/es-mx/empresas/bbva/prestamo-personal/
+Глобальный BBVA	/en/companies/bbva/
+США → Мексика	/en-us/money-transfers/to-mexico/
+США → Мексика на испанском	/es-us/envios-de-dinero/a-mexico/
+Мексика → США	/es-mx/envios-de-dinero/a-estados-unidos/
+USD → MXN	/en/currency-converter/usd-to-mxn/
+Кредитный калькулятор	/es-mx/calculadoras/prestamo-personal/
+Глобальный гайд	/en/guides/how-money-transfers-work/
+Локальный гайд	/es-mx/guias/como-funciona-el-buro-de-credito/
+
+⸻
+
+14. XML sitemap будущего Kredly
+
+Нужен один корневой sitemap index:
+
+/sitemap.xml
+│
+├── ГЛОБАЛЬНЫЕ
+│   ├── /sitemaps/global-en-pages.xml
+│   ├── /sitemaps/global-en-currencies.xml
+│   ├── /sitemaps/global-en-companies.xml
+│   ├── /sitemaps/global-en-calculators.xml
+│   ├── /sitemaps/global-en-guides.xml
+│   │
+│   ├── /sitemaps/global-es-pages.xml
+│   ├── /sitemaps/global-es-currencies.xml
+│   ├── /sitemaps/global-es-companies.xml
+│   └── /sitemaps/global-es-guides.xml
+│
+├── США
+│   ├── /sitemaps/en-us-products.xml
+│   ├── /sitemaps/en-us-companies.xml
+│   ├── /sitemaps/en-us-calculators.xml
+│   ├── /sitemaps/en-us-guides.xml
+│   ├── /sitemaps/en-us-transfers.xml
+│   │
+│   ├── /sitemaps/es-us-products.xml
+│   ├── /sitemaps/es-us-guides.xml
+│   └── /sitemaps/es-us-transfers.xml
+│
+├── МЕКСИКА
+│   ├── /sitemaps/es-mx-products-loans.xml
+│   ├── /sitemaps/es-mx-products-cards.xml
+│   ├── /sitemaps/es-mx-products-banking.xml
+│   ├── /sitemaps/es-mx-products-insurance.xml
+│   ├── /sitemaps/es-mx-companies.xml
+│   ├── /sitemaps/es-mx-calculators.xml
+│   ├── /sitemaps/es-mx-guides.xml
+│   └── /sitemaps/es-mx-transfers.xml
+│
+└── БРАЗИЛИЯ
+    ├── /sitemaps/pt-br-products-loans.xml
+    ├── /sitemaps/pt-br-products-cards.xml
+    ├── /sitemaps/pt-br-products-banking.xml
+    ├── /sitemaps/pt-br-products-insurance.xml
+    ├── /sitemaps/pt-br-companies.xml
+    ├── /sitemaps/pt-br-calculators.xml
+    ├── /sitemaps/pt-br-guides.xml
+    └── /sitemaps/pt-br-transfers.xml
+
+При большом количестве URL:
+
+/sitemaps/es-mx-products-loans-1.xml
+/sitemaps/es-mx-products-loans-2.xml
+/sitemaps/es-mx-products-loans-3.xml
+
+В один XML sitemap помещается максимум 50 000 URL или 50 МБ в несжатом виде; для более крупных сайтов Google рекомендует разбивать URL на несколько sitemap и объединять их через sitemap index. В sitemap следует указывать канонические URL, которые должны появляться в поиске.  
+
+Что включать
+
+200 OK
+indexable
+self-canonical
+полезные полноценные страницы
+реальный lastmod
+
+Что не включать
+
+URL фильтров
+поисковые страницы
+сортировки
+URL с параметрами
+редиректы
+404
+noindex
+дубликаты
+пустые комбинации стран
+пустые языковые версии
+
+⸻
+
+15. Текущий sitemap Kredly
+
+Что удалось проверить
+
+Прямо получить содержимое:
+
+/sitemap.xml
+/sitemap_index.xml
+/robots.txt
+
+из текущего окружения не удалось.
+
+Поэтому я не называю выдуманное количество URL и не утверждаю, что sitemap отсутствует.
+
+Что подтверждено через индексируемые страницы
+
+Параметр	Результат
+Подтверждённый locale	/en/
+Страницы переводов	/en/send-money/to-{country-code}/
+Гайды	/en/guides/{slug}/
+Валютный конвертер	/en/currency-converter/
+Методология	/en/methodology/
+Affiliate disclosure	/en/affiliate-disclosure/
+Safety-контент	/en/guides/transfer-safety/
+Точное число URL	Не подтверждено
+Другие языковые sitemap	Не подтверждены
+Текущие canonical и hreflang	Не подтверждены через XML/HTML
+
+Количество результатов через оператор site: нельзя использовать как точное число страниц: сам Google предупреждает, что такой поиск не показывает исчерпывающий список URL.  
+
+Какие текущие URL сохранить по смыслу
+
+/en/guides/fx-markup/
+/en/guides/how-money-transfers-work/
+/en/guides/large-transfers/
+/en/methodology/
+/en/affiliate-disclosure/
+
+Они подходят для глобального английского раздела.
+
+Какие URL придётся мигрировать
+
+/en/send-money/to-{country-code}/
+
+в:
+
+/en-us/money-transfers/to-{country}/
+
+потому что текущие предложения рассчитаны на отправителей из США.
+
+Возможные риски дублей при расширении
+
+Это не подтверждённые текущие ошибки, а риски будущей архитектуры:
+
+Одинаковая destination-page для разных source markets
+Один бренд в /banks/, /companies/ и /providers/
+Одинаковый конвертер в каждом market-locale
+Переводы с query-параметрами в индексе
+Пустые страницы всех возможных country × country
+Одинаковый текст на разных языковых URL
+Одинаковые страницы отзывов и компаний
+
+⸻
+
+16. Этапы запуска
+
+Этап 0. Архитектура до масштабирования
+
+Определить:
+├── Market
+├── Language
+├── Locale
+├── Product
+├── Company
+├── Local legal entity
+├── Offer
+├── Currency
+└── Transfer corridor
+
+Зафиксировать:
+
+URL-правила
+Canonical
+Hreflang
+Redirect map
+Sitemap-структуру
+Product taxonomy
+Company taxonomy
+
+⸻
+
+Этап 1. Сохранить и нормализовать существующий Kredly
+
+Глобально:
+├── /en/
+├── Money Transfers
+├── Currency Converter
+├── Global Guides
+├── Methodology
+└── Companies-провайдеры
+США:
+├── /en-us/
+├── Переводы из США
+└── Миграция текущих /en/send-money/
+
+Одновременно:
+
+Мексика:
+├── /es-mx/prestamos/
+├── Кредиторы
+├── Сравнение
+├── Калькулятор
+└── Гайды
+Бразилия:
+├── /pt-br/emprestimos/
+├── Кредиторы
+├── Сравнение
+├── Калькулятор
+└── Гайды
+
+⸻
+
+Этап 2. Банковские продукты
+
+Мексика и Бразилия:
+├── Карты
+├── Счета
+├── Цифровые счета
+├── Вклады
+└── Локальные банки
+
+⸻
+
+Этап 3. Страхование и ипотека
+
+├── Автострахование
+├── Медицинское страхование
+├── Жизнь
+├── Жильё
+├── Ипотека
+└── Локальные калькуляторы
+
+⸻
+
+Этап 4. Инвестиции и бизнес-финансы
+
+├── Инвестиционные платформы
+├── Пенсионные продукты
+├── Брокеры
+├── Кредиты для бизнеса
+├── Бизнес-счета
+└── Эквайринг
+
+Новый продукт или язык запускается только при наличии:
+
+Поискового спроса
+Партнёров для монетизации
+Данных для сравнения
+Локальной редакции
+Возможности обновлять информацию
+
+⸻
+
+17. Спорные решения — мой окончательный выбор
+
+Вопрос	Решение
+Делать ли глобальный раздел кредитов?	Нет коммерческих глобальных кредитов; только выбор страны и общие гайды
+Делать ли /en/ и /en-us/?	Да: /en/ глобальный, /en-us/ рынок США
+Какой URL для переводов?	Source-market locale: /en-us/money-transfers/to-mexico/
+Показывать ли переводы внутри стран?	Да, как входы и country hubs, но без копий corridor pages
+Один canonical на все языки?	Нет: каждая качественная языковая версия self-canonical + hreflang
+Где хранить бренд?	Одна локальная страница в /companies/ или локализованном аналоге
+Делать ли /banks/bbva/ отдельно?	Нет
+Нужна ли глобальная страница каждому бренду?	Только международным брендам
+Делать ли отзывы отдельным сайтом внутри сайта?	Нет, отзывы входят в local company page
+Где размещать валютные пары?	В глобальном языковом разделе
+Где размещать кредитные калькуляторы?	Внутри конкретного market-locale
+Генерировать ли все country × country?	Нет, только при наличии спроса, провайдеров и данных
+Создавать ли все возможные языки США?	Нет, только подтверждённые спросом locale
+
+⸻
+
+Финальная рекомендуемая структура
+
+/
+│
+├── ГЛОБАЛЬНЫЕ ЯЗЫКОВЫЕ РАЗДЕЛЫ
+│   ├── /en/
+│   │   ├── markets/
+│   │   ├── money-transfers/
+│   │   ├── currency-converter/
+│   │   ├── companies/
+│   │   ├── calculators/
+│   │   └── guides/
+│   │
+│   ├── /es/
+│   └── /pt/
+│
+├── ЛОКАЛЬНЫЕ РЫНКИ
+│   ├── /en-us/
+│   ├── /es-us/
+│   ├── /es-mx/
+│   │   ├── prestamos/
+│   │   ├── tarjetas/
+│   │   ├── cuentas-y-ahorro/
+│   │   ├── hipotecas/
+│   │   ├── seguros/
+│   │   ├── inversiones-y-retiro/
+│   │   ├── pagos-y-cambio/
+│   │   ├── empresas/
+│   │   ├── calculadoras/
+│   │   ├── transferencias/
+│   │   └── guias/
+│   │
+│   ├── /en-mx/
+│   ├── /pt-br/
+│   │   ├── emprestimos/
+│   │   ├── cartoes/
+│   │   ├── contas-e-poupanca/
+│   │   ├── financiamento-imobiliario/
+│   │   ├── seguros/
+│   │   ├── investimentos-e-previdencia/
+│   │   ├── pagamentos-e-pix/
+│   │   ├── empresas/
+│   │   ├── calculadoras/
+│   │   ├── transferencias/
+│   │   └── guias/
+│   │
+│   ├── /en-ca/
+│   └── /fr-ca/
+│
+└── CROSS-BORDER СТРАНИЦЫ
+    ├── /en-us/money-transfers/to-mexico/
+    ├── /es-us/envios-de-dinero/a-mexico/
+    ├── /es-mx/envios-de-dinero/a-estados-unidos/
+    ├── /en/currency-converter/usd-to-mxn/
+    └── /pt/conversor-de-moedas/usd-para-brl/
+
+Итоговая формула Kredly:
+
+Локальные финансовые маркетплейсы
++
+Международные денежные коридоры
++
+Глобальная база финансовых компаний
++
+Валютные данные и калькуляторы
++
+Локальные и глобальные гайды
