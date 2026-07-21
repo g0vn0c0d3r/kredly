@@ -1,74 +1,224 @@
-# Kredly Architecture Scheme
+# Kredly Homepage and Site Structure
 
-Главная логика: Kredly делится на глобальный слой и локальные рынки.
+Главная идея: Kredly должен сразу объяснять пользователю три вещи:
+
+```text
+1. Выбери страну.
+2. Выбери финансовую задачу.
+3. Если задача глобальная, используй глобальный инструмент.
+```
 
 ## Files
 
 ```text
 index.html   легкий HTML-набросок главной страницы
-README.md    архитектурная схема и правила
+README.md    структура главной, страны, компании и глобальных разделов
 ```
+
+## Homepage Structure
 
 ```text
-KREDLY
+HOME PAGE /
 │
-├── HOME /
-│   ├── выбрать страну
-│   ├── выбрать язык
-│   ├── выбрать финансовую задачу
-│   └── перейти в глобальный инструмент
+├── HEADER
+│   ├── logo: Kredly
+│   ├── Countries                  страны
+│   ├── Products                   продукты
+│   ├── Money transfers            денежные переводы
+│   ├── Currencies                 валюты
+│   ├── Companies                  компании
+│   ├── Guides                     гайды
+│   ├── Search                     поиск
+│   └── Language                   EN / ES / FR
 │
-├── GLOBAL
-│   ├── /en/                         English (английский)
-│   ├── /es/                         Spanish (испанский)
-│   ├── /pt/                         Portuguese (португальский)
-│   ├── /fr/                         French (французский)
-│   ├── money-transfers/             денежные переводы
-│   ├── currency-converter/          валютный конвертер
-│   ├── countries/                   страны
-│   ├── companies/                   глобальные компании
-│   ├── calculators/                 универсальные калькуляторы
-│   └── guides/                      глобальные гайды
+├── HERO
+│   ├── headline                   Find financial products by country
+│   ├── country selector           выбор страны
+│   ├── product selector           кредит, карта, счет, страховка
+│   ├── language selector          выбор языка
+│   └── CTA                        Compare products
 │
-└── WORLD MARKETS
-    ├── Latin America                Латинская Америка
-    │   ├── Mexico                   /es-mx/ + /en-mx/
-    │   ├── Colombia                 /es-co/ + /en-co/
-    │   ├── Peru                     /es-pe/ + /en-pe/
-    │   ├── Chile                    /es-cl/ + /en-cl/
-    │   └── Argentina                /es-ar/ + /en-ar/
-    │
-    ├── North America                Северная Америка
-    │   ├── United States            /en-us/ + /es-us/
-    │   └── Canada                   /en-ca/ + /fr-ca/
-    │
-    ├── Europe                       Европа
-    ├── Asia-Pacific                 Азиатско-Тихоокеанский регион
-    ├── Middle East                  Ближний Восток
-    └── Africa                       Африка
+├── COUNTRIES / MARKETS
+│   ├── Mexico                     /es-mx/ + /en-mx/
+│   ├── Colombia                   /es-co/ + /en-co/
+│   ├── Peru                       /es-pe/ + /en-pe/
+│   ├── United States              /en-us/ + /es-us/
+│   └── Canada                     /en-ca/ + /fr-ca/
+│
+├── PRODUCTS
+│   ├── Loans                      кредиты
+│   ├── Credit cards               кредитные карты
+│   ├── Personal loans             займы
+│   ├── Bank accounts              банковские счета
+│   ├── Deposits                   вклады
+│   ├── Mortgages                  ипотека
+│   ├── Insurance                  страхование
+│   └── Investments                инвестиции
+│
+├── GLOBAL TOOLS
+│   ├── Currency converter         валютный конвертер
+│   ├── Exchange rates             курсы валют
+│   ├── Money transfers            денежные переводы
+│   ├── USD to BYN                 сколько USD в BYN
+│   └── Transfer fee calculator    калькулятор комиссии перевода
+│
+├── COMPANIES
+│   ├── Banks                      банки
+│   ├── Lenders                    кредиторы
+│   ├── MFO / microfinance         МФО
+│   ├── Insurance companies        страховые компании
+│   ├── Money transfer providers   сервисы переводов
+│   └── Exchange services          обменники
+│
+├── GUIDES
+│   ├── How to choose a loan       как выбрать кредит
+│   ├── How credit cards work      как работают кредитные карты
+│   ├── How money transfers work   как работают переводы
+│   └── How exchange rates work    как работают курсы валют
+│
+└── FOOTER
+    ├── Countries
+    ├── Products
+    ├── Global tools
+    ├── Companies
+    ├── Guides
+    ├── About Kredly
+    ├── Methodology
+    ├── Affiliate disclosure
+    ├── Privacy / Terms
+    └── Languages                  EN / ES / FR
 ```
 
-## Правила
+## What Each Block Does
+
+```text
+HEADER
+Главная навигация. Должна вести не только в страны, но и в продукты,
+компании, переводы, валюты и гайды.
+
+HERO
+Главный диспетчер. Пользователь выбирает страну, язык и финансовую задачу.
+
+COUNTRIES / MARKETS
+Входы в локальные рынки. Один рынок может иметь несколько языковых версий.
+
+PRODUCTS
+Коммерческие категории, которые зависят от страны: кредиты, карты, счета,
+страхование, ипотека и прочее.
+
+GLOBAL TOOLS
+Инструменты, которые не принадлежат одной стране: курсы валют, конвертеры,
+денежные переводы, валютные пары.
+
+COMPANIES
+Каталог брендов и локальных компаний: банки, МФО, страховые, обменники,
+провайдеры денежных переводов.
+
+GUIDES
+Объясняющий слой: как выбрать продукт, как сравнивать условия, как работают
+ставки, переводы и валютные курсы.
+
+FOOTER
+Полная навигация, юридические страницы, методология, disclosure, языки.
+```
+
+## Country Example
+
+```text
+/es-mx/  Mexico market
+│
+├── local header
+│   ├── Mexico
+│   ├── loans
+│   ├── credit cards
+│   ├── personal loans
+│   ├── accounts
+│   ├── insurance
+│   ├── companies
+│   └── calculators
+│
+├── market homepage
+│   ├── top products
+│   ├── popular categories
+│   ├── top companies
+│   ├── calculators
+│   └── local guides
+│
+├── products
+│   ├── loans/
+│   ├── credit-cards/
+│   ├── personal-loans/
+│   ├── accounts/
+│   ├── deposits/
+│   ├── mortgages/
+│   └── insurance/
+│
+├── companies/
+│   ├── bbva/
+│   ├── nu/
+│   └── klar/
+│
+├── calculators/
+│   ├── loan-calculator/
+│   ├── mortgage-calculator/
+│   └── credit-card-calculator/
+│
+├── money-transfers/
+│   └── receive-from-united-states/
+│       └── canonical -> /es/money-transfers/us-to-mx/
+│
+└── guides/
+```
+
+## Company Page Example
+
+```text
+/es-mx/companies/bbva/
+│
+├── company overview              описание компании
+├── reviews                       отзывы
+├── products in this country      продукты BBVA в Мексике
+├── loans                         кредиты
+├── cards                         карты
+├── accounts                      счета
+├── pros and cons                 плюсы / минусы
+├── requirements                  требования
+├── similar companies             похожие компании
+└── FAQ
+```
+
+## Global vs Local URLs
+
+```text
+GLOBAL BRAND
+/en/companies/bbva/
+
+LOCAL BRAND PRESENCE
+/es-mx/companies/bbva/
+/es-co/companies/bbva/
+
+GLOBAL MONEY TRANSFER CORRIDOR
+/en/money-transfers/us-to-mx/
+
+LOCAL TRANSFER ENTRY
+/es-mx/money-transfers/receive-from-united-states/
+canonical -> /es/money-transfers/us-to-mx/
+
+GLOBAL CURRENCY PAIR
+/en/currency-converter/usd-to-byn/
+
+LOCAL PRODUCT CATEGORY
+/es-mx/loans/
+/es-mx/credit-cards/
+/es-mx/insurance/
+```
+
+## Core Rules
 
 ```text
 GLOBAL = между странами или над странами.
-MARKET = локальные финансовые продукты внутри одной страны.
-LANGUAGE = версия одного рынка, а не отдельный рынок.
-```
-
-## Главные решения
-
-```text
-/en/                         глобальный английский
-/es/                         глобальный испанский
-/pt/                         глобальный португальский
-/fr/                         глобальный французский
-
-/es-mx/ и /en-mx/            один рынок Мексики, два языка
-/es-co/ и /en-co/            один рынок Колумбии, два языка
-/es-pe/ и /en-pe/            один рынок Перу, два языка
-/en-us/ и /es-us/            один рынок США, два языка
-
-/en/money-transfers/...      канон денежных переводов
-/es-mx/transferencias/...    локальный вход, не отдельный дубль
+MARKET = внутри конкретной страны.
+LANGUAGE = версия рынка, а не отдельный рынок.
+COMPANY = один глобальный бренд + локальные страницы присутствия.
+MONEY TRANSFER = один канонический коридор + локальные входы из стран.
 ```

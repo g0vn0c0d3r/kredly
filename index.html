@@ -95,6 +95,16 @@
         font-weight: 700;
       }
 
+      .search {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--body);
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
       .hero {
         padding: 34px 0 22px;
       }
@@ -340,11 +350,32 @@
         font-size: 14px;
       }
 
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .footer h3 {
+        margin: 0 0 10px;
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .footer a,
+      .footer span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
       @media (max-width: 900px) {
         .hero-grid,
         .grid-3,
         .grid-4,
-        .trust-strip {
+        .trust-strip,
+        .footer-grid {
           grid-template-columns: 1fr;
         }
 
@@ -364,12 +395,15 @@
         <nav class="shell nav" aria-label="Primary navigation">
           <a class="logo" href="/">kredly<span>.</span></a>
           <div class="nav-links">
-            <a href="/en/money-transfers/">Money transfers (денежные переводы)</a>
-            <a href="/en/currency-converter/">Currency converter (валютный конвертер)</a>
-            <a href="/en/companies/">Companies (компании)</a>
             <a href="/en/countries/">Countries (страны)</a>
+            <a href="/es-mx/loans/">Products (продукты)</a>
+            <a href="/en/money-transfers/">Money transfers (денежные переводы)</a>
+            <a href="/en/currency-converter/">Currencies (валюты)</a>
+            <a href="/en/companies/">Companies (компании)</a>
+            <a href="/en/guides/">Guides (гайды)</a>
           </div>
           <div class="nav-actions">
+            <button class="search" type="button">Search (поиск)</button>
             <button class="locale" type="button">EN</button>
           </div>
         </nav>
@@ -576,7 +610,41 @@
       </main>
 
       <footer class="shell footer">
-        <span>kredly. Global layer for cross-border finance. Market layer for local products.</span>
+        <div class="footer-grid">
+          <div>
+            <h3>kredly.</h3>
+            <span>Global tools for cross-border finance. Local markets for country-specific products.</span>
+            <span>Languages: EN / ES / FR</span>
+          </div>
+          <div>
+            <h3>Countries</h3>
+            <a href="/es-mx/">Mexico</a>
+            <a href="/es-co/">Colombia</a>
+            <a href="/es-pe/">Peru</a>
+            <a href="/en-us/">United States</a>
+          </div>
+          <div>
+            <h3>Products</h3>
+            <a href="/es-mx/loans/">Loans</a>
+            <a href="/es-mx/credit-cards/">Credit cards</a>
+            <a href="/es-mx/accounts/">Accounts</a>
+            <a href="/es-mx/insurance/">Insurance</a>
+          </div>
+          <div>
+            <h3>Global tools</h3>
+            <a href="/en/money-transfers/">Money transfers</a>
+            <a href="/en/currency-converter/">Currency converter</a>
+            <a href="/en/exchange-rates/">Exchange rates</a>
+            <a href="/en/companies/">Companies</a>
+          </div>
+          <div>
+            <h3>Trust</h3>
+            <a href="/en/methodology/">Methodology</a>
+            <a href="/en/editorial-policy/">Editorial policy</a>
+            <a href="/en/affiliate-disclosure/">Affiliate disclosure</a>
+            <a href="/en/privacy-policy/">Privacy / Terms</a>
+          </div>
+        </div>
       </footer>
     </div>
   </body>
