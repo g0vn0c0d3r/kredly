@@ -145,7 +145,7 @@
 
       .hero-points {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
         margin-top: 26px;
       }
@@ -361,8 +361,8 @@
             <span class="eyebrow">Global finance, local markets (глобальные финансы, локальные рынки)</span>
             <h1>Global financial products, local markets.</h1>
             <p class="lead">
-              Kredly helps people compare financial products, companies, currencies,
-              and money transfers across countries and languages.
+              Kredly organizes finance into local market products, global tools,
+              company pages, and cross-border corridors.
             </p>
             <div class="hero-points" aria-label="Kredly scope">
               <div class="hero-point">
@@ -370,12 +370,16 @@
                 <span>Local markets with their own products, companies, rules, and languages.</span>
               </div>
               <div class="hero-point">
-                <strong>Products (продукты)</strong>
+                <strong>Local products (локальные продукты)</strong>
                 <span>Loans, cards, accounts, mortgages, insurance, investments, and more.</span>
               </div>
               <div class="hero-point">
                 <strong>Global tools (глобальные инструменты)</strong>
-                <span>Currency conversion, exchange rates, and cross-border money transfers.</span>
+                <span>Currency conversion, exchange rates, calculators, and general guides.</span>
+              </div>
+              <div class="hero-point">
+                <strong>Cross-border (между странами)</strong>
+                <span>Money transfer corridors from one country to another.</span>
               </div>
             </div>
           </div>
@@ -480,21 +484,48 @@
           <div class="section-head">
             <div>
               <h2 id="global-title">Global layer (глобальный слой)</h2>
-              <p class="section-note">Products that are above countries or connect countries.</p>
+              <p class="section-note">Pages that do not depend on a user's country of residence.</p>
             </div>
           </div>
-          <div class="grid-3">
-            <a class="card route" href="/en/money-transfers/us-to-mx/">
-              <strong>Money transfers (денежные переводы)</strong>
-              <span>Canonical corridors like USA to Mexico, with local entrances from both markets.</span>
-            </a>
+          <div class="grid-4">
             <a class="card route" href="/en/currency-converter/usd-to-mxn/">
               <strong>Currency converter (валютный конвертер)</strong>
               <span>Currency pairs, exchange rates, reference tables, and conversion tools.</span>
             </a>
+            <a class="card route" href="/en/exchange-rates/usd/">
+              <strong>Exchange rates (курсы валют)</strong>
+              <span>Reference pages for currencies, rate history, and common conversions.</span>
+            </a>
+            <a class="card route" href="/en/calculators/compound-interest/">
+              <strong>Calculators (калькуляторы)</strong>
+              <span>Universal calculators such as compound interest, savings, and percentages.</span>
+            </a>
             <a class="card route" href="/en/companies/bbva/">
               <strong>Global companies (глобальные компании)</strong>
               <span>One global brand page connected to local market presences and offers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="shell section" aria-labelledby="cross-title">
+          <div class="section-head">
+            <div>
+              <h2 id="cross-title">Cross-border layer (международные коридоры)</h2>
+              <p class="section-note">Money transfers are built around the sender market and destination country.</p>
+            </div>
+          </div>
+          <div class="grid-3">
+            <a class="card route" href="/en-us/money-transfers/to-mexico/">
+              <strong>USA to Mexico (США → Мексика)</strong>
+              <span>English page for people sending money from the United States to Mexico.</span>
+            </a>
+            <a class="card route" href="/es-us/envios-de-dinero/a-mexico/">
+              <strong>USA to Mexico, Spanish (США → Мексика, испанский)</strong>
+              <span>Spanish version for the same US sender market, connected with hreflang.</span>
+            </a>
+            <a class="card route" href="/es-mx/envios-de-dinero/a-estados-unidos/">
+              <strong>Mexico to USA (Мексика → США)</strong>
+              <span>Separate corridor because sender country, currency, providers, and intent change.</span>
             </a>
           </div>
         </section>
@@ -545,10 +576,10 @@
             <a href="/es-mx/insurance/">Insurance</a>
           </div>
           <div>
-            <h3>Global tools</h3>
-            <a href="/en/money-transfers/">Money transfers</a>
+            <h3>Global + Cross-border</h3>
             <a href="/en/currency-converter/">Currency converter</a>
             <a href="/en/exchange-rates/">Exchange rates</a>
+            <a href="/en-us/money-transfers/to-mexico/">Transfer corridors</a>
             <a href="/en/companies/">Companies</a>
           </div>
           <div>

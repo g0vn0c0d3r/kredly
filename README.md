@@ -1,27 +1,72 @@
-# Kredly Homepage and Site Structure
+# Kredly Short Architecture
 
-Главная идея: Kredly должен сразу объяснять пользователю три вещи:
+Коротко: я бы брал модель из трех слоев. Она проще масштабируется на весь мир и не смешивает разные типы страниц.
 
 ```text
-1. Выбери страну.
-2. Выбери финансовую задачу.
-3. Если задача глобальная, используй глобальный инструмент.
+KREDLY
+│
+├── 1. GLOBAL LAYER
+│   глобальный слой: то, что не зависит от резидентства
+│
+│   ├── /
+│   │   └── главная как навигационный вход
+│   │
+│   ├── /en/                       English (английский)
+│   ├── /es/                       Spanish (испанский)
+│   ├── /fr/                       French (французский)
+│   │
+│   ├── markets/                   страны и рынки
+│   ├── currency-converter/         валютный конвертер
+│   ├── exchange-rates/             курсы валют
+│   ├── companies/                  глобальные бренды
+│   ├── calculators/                универсальные калькуляторы
+│   └── guides/                     общие гайды
+│
+├── 2. LOCAL MARKETS
+│   локальные рынки: продукты, которые зависят от страны
+│
+│   ├── /en-us/                     United States, English (США, английский)
+│   ├── /es-us/                     United States, Spanish (США, испанский)
+│   ├── /es-mx/                     Mexico, Spanish (Мексика, испанский)
+│   ├── /en-mx/                     Mexico, English (Мексика, английский)
+│   ├── /en-ca/                     Canada, English (Канада, английский)
+│   └── /fr-ca/                     Canada, French (Канада, французский)
+│
+│   Внутри страны:
+│   ├── loans / prestamos           кредиты и займы
+│   ├── cards / tarjetas            карты
+│   ├── accounts                    счета и вклады
+│   ├── mortgages                   ипотека
+│   ├── insurance                   страхование
+│   ├── investments                 инвестиции
+│   ├── payments                    платежи и кошельки
+│   ├── companies                   компании в стране
+│   ├── calculators                 локальные калькуляторы
+│   └── guides                      локальные гайды
+│
+└── 3. CROSS-BORDER LAYER
+    международные коридоры: то, что связывает две страны
+
+    ├── /en-us/money-transfers/to-mexico/
+    │   USA to Mexico (США → Мексика)
+    │
+    ├── /es-us/envios-de-dinero/a-mexico/
+    │   USA to Mexico, Spanish (США → Мексика, испанский)
+    │
+    ├── /es-mx/envios-de-dinero/a-estados-unidos/
+    │   Mexico to USA (Мексика → США)
+    │
+    └── international providers
+        Wise, Western Union, Remitly, MoneyGram
 ```
 
-## Files
+## Главная
 
 ```text
-index.html   легкий HTML-набросок главной страницы
-README.md    структура главной, страны, компании и глобальных разделов
-```
-
-## Homepage Structure
-
-```text
-HOME PAGE /
+HOME /
 │
 ├── HEADER
-│   ├── logo: Kredly
+│   ├── logo
 │   ├── Countries                  страны
 │   ├── Products                   продукты
 │   ├── Money transfers            денежные переводы
@@ -29,196 +74,108 @@ HOME PAGE /
 │   ├── Companies                  компании
 │   ├── Guides                     гайды
 │   ├── Search                     поиск
-│   └── Language                   EN / ES / FR
+│   └── Language                   язык
 │
 ├── HERO
-│   ├── banner                     позиционирующий баннер
-│   ├── headline                   Global financial products, local markets
-│   ├── short text                 что такое Kredly
-│   └── popular links              несколько популярных входов без форм
+│   └── баннер: что такое Kredly, без форм и калькуляторов
 │
 ├── COUNTRIES / MARKETS
-│   ├── Mexico                     /es-mx/ + /en-mx/
-│   ├── Colombia                   /es-co/ + /en-co/
-│   ├── Peru                       /es-pe/ + /en-pe/
-│   ├── United States              /en-us/ + /es-us/
-│   └── Canada                     /en-ca/ + /fr-ca/
+│   └── входы в страны и языки
 │
-├── PRODUCTS
-│   ├── Loans                      кредиты
-│   ├── Credit cards               кредитные карты
-│   ├── Personal loans             займы
-│   ├── Bank accounts              банковские счета
-│   ├── Deposits                   вклады
-│   ├── Mortgages                  ипотека
-│   ├── Insurance                  страхование
-│   └── Investments                инвестиции
+├── LOCAL PRODUCTS
+│   └── кредиты, карты, счета, страховки, ипотека
 │
 ├── GLOBAL TOOLS
-│   ├── Currency converter         валютный конвертер
-│   ├── Exchange rates             курсы валют
-│   ├── Money transfers            денежные переводы
-│   ├── USD to BYN                 сколько USD в BYN
-│   └── Transfer fee calculator    калькулятор комиссии перевода
+│   └── валюты, курсы, калькуляторы, глобальные гайды
+│
+├── CROSS-BORDER
+│   └── популярные направления денежных переводов
 │
 ├── COMPANIES
-│   ├── Banks                      банки
-│   ├── Lenders                    кредиторы
-│   ├── MFO / microfinance         МФО
-│   ├── Insurance companies        страховые компании
-│   ├── Money transfer providers   сервисы переводов
-│   └── Exchange services          обменники
-│
-├── GUIDES
-│   ├── How to choose a loan       как выбрать кредит
-│   ├── How credit cards work      как работают кредитные карты
-│   ├── How money transfers work   как работают переводы
-│   └── How exchange rates work    как работают курсы валют
+│   └── глобальные бренды + локальные страницы компаний
 │
 └── FOOTER
-    ├── Countries
-    ├── Products
-    ├── Global tools
-    ├── Companies
-    ├── Guides
-    ├── About Kredly
-    ├── Methodology
-    ├── Affiliate disclosure
-    ├── Privacy / Terms
-    └── Languages                  EN / ES / FR
+    └── методология, disclosure, политика, языки, страны
 ```
 
-## What Each Block Does
+## Пример Страны
 
 ```text
-HEADER
-Главная навигация. Должна вести не только в страны, но и в продукты,
-компании, переводы, валюты и гайды.
-
-HERO
-Позиционирующий баннер. Без форм, калькуляторов и селекторов. Он объясняет,
-что Kredly соединяет страны, продукты, компании, валюты и денежные переводы.
-
-COUNTRIES / MARKETS
-Входы в локальные рынки. Один рынок может иметь несколько языковых версий.
-
-PRODUCTS
-Коммерческие категории, которые зависят от страны: кредиты, карты, счета,
-страхование, ипотека и прочее.
-
-GLOBAL TOOLS
-Инструменты, которые не принадлежат одной стране: курсы валют, конвертеры,
-денежные переводы, валютные пары.
-
-COMPANIES
-Каталог брендов и локальных компаний: банки, МФО, страховые, обменники,
-провайдеры денежных переводов.
-
-GUIDES
-Объясняющий слой: как выбрать продукт, как сравнивать условия, как работают
-ставки, переводы и валютные курсы.
-
-FOOTER
-Полная навигация, юридические страницы, методология, disclosure, языки.
+/es-mx/  Mexico, Spanish (Мексика, испанский)
+│
+├── prestamos/                     кредиты и займы
+│   ├── personales/                персональные кредиты
+│   ├── en-linea/                  онлайн-займы
+│   └── sin-buro/                  без Buró de Crédito
+│
+├── tarjetas/                      карты
+│   ├── credito/                   кредитные карты
+│   ├── debito/                    дебетовые карты
+│   └── sin-anualidad/             без годовой комиссии
+│
+├── cuentas-y-ahorro/              счета и накопления
+├── hipotecas/                     ипотека
+├── seguros/                       страхование
+├── inversiones-y-retiro/          инвестиции и пенсия
+├── pagos-y-cambio/                платежи и обмен
+├── empresas/                      компании
+├── calculadoras/                  локальные калькуляторы
+├── transferencias/                входы в переводы
+└── guias/                         локальные гайды
 ```
 
-## Country Example
+## Примеры URL
 
 ```text
-/es-mx/  Mexico market
-│
-├── local header
-│   ├── Mexico
-│   ├── loans
-│   ├── credit cards
-│   ├── personal loans
-│   ├── accounts
-│   ├── insurance
-│   ├── companies
-│   └── calculators
-│
-├── market homepage
-│   ├── top products
-│   ├── popular categories
-│   ├── top companies
-│   ├── calculators
-│   └── local guides
-│
-├── products
-│   ├── loans/
-│   ├── credit-cards/
-│   ├── personal-loans/
-│   ├── accounts/
-│   ├── deposits/
-│   ├── mortgages/
-│   └── insurance/
-│
-├── companies/
-│   ├── bbva/
-│   ├── nu/
-│   └── klar/
-│
-├── calculators/
-│   ├── loan-calculator/
-│   ├── mortgage-calculator/
-│   └── credit-card-calculator/
-│
-├── money-transfers/
-│   └── receive-from-united-states/
-│       └── canonical -> /es/money-transfers/us-to-mx/
-│
-└── guides/
-```
+GLOBAL LANGUAGE
+/en/
+/es/
+/fr/
 
-## Company Page Example
+LOCAL MARKET
+/es-mx/prestamos/
+/en-mx/loans/
+/en-us/credit-cards/
+/fr-ca/cartes-de-credit/
 
-```text
-/es-mx/companies/bbva/
-│
-├── company overview              описание компании
-├── reviews                       отзывы
-├── products in this country      продукты BBVA в Мексике
-├── loans                         кредиты
-├── cards                         карты
-├── accounts                      счета
-├── pros and cons                 плюсы / минусы
-├── requirements                  требования
-├── similar companies             похожие компании
-└── FAQ
-```
+CURRENCY PAIR
+/en/currency-converter/usd-to-byn/
+/es/conversor-de-divisas/usd-a-mxn/
 
-## Global vs Local URLs
+MONEY TRANSFER CORRIDOR
+/en-us/money-transfers/to-mexico/
+/es-us/envios-de-dinero/a-mexico/
+/es-mx/envios-de-dinero/a-estados-unidos/
 
-```text
-GLOBAL BRAND
+GLOBAL COMPANY
 /en/companies/bbva/
 
-LOCAL BRAND PRESENCE
-/es-mx/companies/bbva/
-/es-co/companies/bbva/
-
-GLOBAL MONEY TRANSFER CORRIDOR
-/en/money-transfers/us-to-mx/
-
-LOCAL TRANSFER ENTRY
-/es-mx/money-transfers/receive-from-united-states/
-canonical -> /es/money-transfers/us-to-mx/
-
-GLOBAL CURRENCY PAIR
-/en/currency-converter/usd-to-byn/
-
-LOCAL PRODUCT CATEGORY
-/es-mx/loans/
-/es-mx/credit-cards/
-/es-mx/insurance/
+LOCAL COMPANY
+/es-mx/empresas/bbva/
+/es-mx/empresas/bbva/prestamo-personal/
 ```
 
-## Core Rules
+## Правила
 
 ```text
-GLOBAL = между странами или над странами.
-MARKET = внутри конкретной страны.
-LANGUAGE = версия рынка, а не отдельный рынок.
-COMPANY = один глобальный бренд + локальные страницы присутствия.
-MONEY TRANSFER = один канонический коридор + локальные входы из стран.
+Если продукт зависит от страны проживания:
+→ кладем в LOCAL MARKET.
+
+Если страница связывает две страны:
+→ кладем в CROSS-BORDER.
+
+Если страница не зависит от страны:
+→ кладем в GLOBAL LAYER.
+
+Язык и страна не одно и то же:
+→ /es/ это глобальный испанский,
+→ /es-mx/ это Мексика на испанском,
+→ /en-mx/ это Мексика на английском.
+
+Валютные пары не размножаем по странам:
+→ /en/currency-converter/usd-to-mxn/
+→ не /en-us/currency-converter/usd-to-mxn/
+
+Отзывы не выносим в отдельный дубль сайта:
+→ отзывы живут на странице компании.
 ```
