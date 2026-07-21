@@ -1,19 +1,25 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kredly Architecture Scheme</title>
+    <title>Kredly Homepage Draft</title>
     <style>
       :root {
         color-scheme: light;
-        --bg: #f6f7fb;
+        --bg: #f5f7fb;
+        --surface: #ffffff;
+        --surface-soft: #eef3f8;
         --ink: #172033;
-        --muted: #657086;
-        --line: #d9deea;
-        --global: #eef5ff;
-        --market: #f1fbf5;
-        --note: #fff8e8;
+        --body: #4c596d;
+        --muted: #748197;
+        --line: #dbe1ea;
+        --accent: #1c6dd0;
+        --accent-soft: #e7f0fc;
+        --green: #138a5b;
+        --green-soft: #e7f6ef;
+        --amber: #9b6a00;
+        --amber-soft: #fff5d8;
       }
 
       * {
@@ -24,198 +30,525 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: Inter, Arial, Helvetica, sans-serif;
       }
 
-      main {
-        max-width: 1480px;
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        min-height: 100vh;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 32px));
         margin: 0 auto;
-        padding: 24px;
       }
 
-      header {
-        margin-bottom: 16px;
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: rgb(255 255 255 / 82%);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        margin-left: 22px;
+        color: var(--body);
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+      }
+
+      .locale {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--body);
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .hero {
+        padding: 34px 0 22px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(340px, 0.7fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .hero-copy {
+        padding: 24px 0 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--body);
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 750;
       }
 
       h1 {
-        margin: 0 0 6px;
-        font-size: 28px;
-        line-height: 1.2;
+        max-width: 760px;
+        margin: 18px 0 0;
+        font-size: 48px;
+        line-height: 1.06;
+        letter-spacing: 0;
       }
 
-      p {
+      .lead {
+        max-width: 650px;
+        margin: 18px 0 0;
+        color: var(--body);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .quick-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--body);
+        padding: 10px 13px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 18px 38px rgb(20 35 60 / 8%);
+      }
+
+      .finder {
+        padding: 18px;
+      }
+
+      .finder h2 {
         margin: 0;
+        font-size: 20px;
+      }
+
+      .finder p {
+        margin: 6px 0 0;
         color: var(--muted);
         line-height: 1.5;
       }
 
-      .frame {
-        margin-top: 18px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: white;
-        box-shadow: 0 16px 36px rgb(20 30 55 / 8%);
-        padding: 20px;
-      }
-
-      .scheme {
+      .field-grid {
         display: grid;
-        gap: 18px;
+        gap: 12px;
+        margin-top: 16px;
       }
 
-      .root {
-        margin: 0 auto;
-        width: min(520px, 100%);
-        border-radius: 12px;
+      label {
+        display: grid;
+        gap: 7px;
+        color: var(--body);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      select {
+        width: 100%;
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 0 12px;
+        font: inherit;
+        font-size: 15px;
+      }
+
+      .primary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border-radius: 8px;
         background: var(--ink);
         color: white;
-        padding: 22px;
-        text-align: center;
+        font-weight: 800;
       }
 
-      .split {
+      .section {
+        padding: 18px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .section h2 {
+        margin: 0;
+        font-size: 24px;
+      }
+
+      .section-note {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+
+      .grid-3 {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
       }
 
-      .layer {
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 18px;
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 16px;
       }
 
-      .global {
-        background: var(--global);
+      .card strong {
+        display: block;
+        font-size: 16px;
       }
 
-      .market {
-        background: var(--market);
+      .card span {
+        display: block;
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.45;
       }
 
-      .box {
-        margin-top: 12px;
+      .market-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .market-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
         border: 1px solid var(--line);
-        border-radius: 10px;
-        background: white;
-        padding: 14px;
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 14px 16px;
       }
 
-      .note {
-        background: var(--note);
+      .market-row strong {
+        display: block;
       }
 
-      h2,
-      h3 {
-        margin: 0 0 8px;
+      .market-row span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 14px;
       }
 
-      ul {
-        margin: 8px 0 0;
-        padding-left: 18px;
+      .locales {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
-      code {
-        font-family: Menlo, Consolas, monospace;
+      .locale-chip {
+        border-radius: 999px;
+        background: var(--surface-soft);
+        color: var(--body);
+        padding: 7px 10px;
         font-size: 13px;
+        font-weight: 800;
+      }
+
+      .route {
+        border-left: 4px solid var(--accent);
+      }
+
+      .trust-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .soft-blue {
+        background: var(--accent-soft);
+      }
+
+      .soft-green {
+        background: var(--green-soft);
+      }
+
+      .soft-amber {
+        background: var(--amber-soft);
+      }
+
+      .footer {
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding: 22px 0 34px;
+        color: var(--muted);
+        font-size: 14px;
       }
 
       @media (max-width: 900px) {
-        .split {
+        .hero-grid,
+        .grid-3,
+        .grid-4,
+        .trust-strip {
           grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        h1 {
+          font-size: 36px;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Kredly Architecture Scheme</h1>
-        <p>Глобальный слой, локальные рынки, языковые версии и канонические связи.</p>
+    <div class="page">
+      <header class="topbar">
+        <nav class="shell nav" aria-label="Primary navigation">
+          <a class="logo" href="/">kredly<span>.</span></a>
+          <div class="nav-links">
+            <a href="/en/money-transfers/">Money transfers (денежные переводы)</a>
+            <a href="/en/currency-converter/">Currency converter (валютный конвертер)</a>
+            <a href="/en/companies/">Companies (компании)</a>
+            <a href="/en/countries/">Countries (страны)</a>
+          </div>
+          <div class="nav-actions">
+            <button class="locale" type="button">EN</button>
+          </div>
+        </nav>
       </header>
-      <div class="frame">
-        <section class="scheme" aria-label="Kredly architecture scheme">
-          <div class="root">
-            <h2>Kredly /</h2>
-            <p>Главная-диспетчер: выбор рынка, задачи или глобального продукта.</p>
-          </div>
 
-          <div class="split">
-            <article class="layer global">
-              <h2>GLOBAL LAYER</h2>
-              <p>Глобальный слой: над странами или между странами.</p>
-
-              <div class="box">
-                <h3>Global locales</h3>
-                <p><code>/en/</code> English (английский)</p>
-                <p><code>/es/</code> Spanish (испанский)</p>
-                <p><code>/pt/</code> Portuguese (португальский)</p>
+      <main>
+        <section class="shell hero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">Global finance, local markets (глобальные финансы, локальные рынки)</span>
+              <h1>Find financial products by country, language, and task.</h1>
+              <p class="lead">
+                Kredly connects local financial markets with global tools: loans, cards, accounts,
+                companies, money transfers, currencies, calculators, and guides.
+              </p>
+              <div class="quick-row" aria-label="Popular entries">
+                <a class="pill" href="/es-mx/">Mexico Spanish (Мексика на испанском)</a>
+                <a class="pill" href="/pt-br/">Brazil Portuguese (Бразилия на португальском)</a>
+                <a class="pill" href="/en/money-transfers/us-to-mx/">USA to Mexico (США в Мексику)</a>
+                <a class="pill" href="/en/currency-converter/usd-to-mxn/">USD to MXN (доллар в песо)</a>
               </div>
+            </div>
 
-              <div class="box">
-                <h3>Global sections</h3>
-                <ul>
-                  <li><code>/en/money-transfers/</code> Money transfers (денежные переводы)</li>
-                  <li><code>/en/currency-converter/</code> Currency converter (валютный конвертер)</li>
-                  <li><code>/en/countries/</code> Countries (страны)</li>
-                  <li><code>/en/companies/</code> Companies (компании)</li>
-                  <li><code>/en/calculators/</code> Calculators (калькуляторы)</li>
-                  <li><code>/en/guides/</code> Guides (гайды)</li>
-                </ul>
+            <aside class="panel finder" aria-label="Find a financial product">
+              <h2>Start with your market</h2>
+              <p>Choose where the financial product is used, then choose the task.</p>
+              <div class="field-grid">
+                <label>
+                  Country
+                  <select>
+                    <option>Mexico (Мексика)</option>
+                    <option>Brazil (Бразилия)</option>
+                    <option>United States (США)</option>
+                    <option>Canada (Канада)</option>
+                  </select>
+                </label>
+                <label>
+                  Language
+                  <select>
+                    <option>Spanish (испанский)</option>
+                    <option>English (английский)</option>
+                    <option>Portuguese (португальский)</option>
+                    <option>French (французский)</option>
+                  </select>
+                </label>
+                <label>
+                  Task
+                  <select>
+                    <option>Loans (кредиты)</option>
+                    <option>Cards (карты)</option>
+                    <option>Accounts (счета)</option>
+                    <option>Money transfers (денежные переводы)</option>
+                    <option>Currency exchange (обмен валют)</option>
+                  </select>
+                </label>
+                <a class="primary" href="/es-mx/prestamos/">Explore market</a>
               </div>
-
-              <div class="box note">
-                <h3>Transfer canonical</h3>
-                <p><code>/en/money-transfers/united-states-to-mexico/</code></p>
-              </div>
-            </article>
-
-            <article class="layer market">
-              <h2>MARKET LAYER</h2>
-              <p>Локальные финансовые рынки внутри конкретной страны.</p>
-
-              <div class="box">
-                <h3>Mexico market (рынок Мексики)</h3>
-                <p><code>/es-mx/</code> Spanish in Mexico (испанский в Мексике)</p>
-                <p><code>/en-mx/</code> English in Mexico (английский в Мексике)</p>
-                <ul>
-                  <li>Loans (кредиты)</li>
-                  <li>Cards (карты)</li>
-                  <li>Accounts (счета)</li>
-                  <li>Companies (компании)</li>
-                  <li>Calculators (калькуляторы)</li>
-                  <li>Guides (гайды)</li>
-                </ul>
-              </div>
-
-              <div class="box">
-                <h3>Brazil market (рынок Бразилии)</h3>
-                <p><code>/pt-br/</code> Portuguese in Brazil (португальский в Бразилии)</p>
-                <p><code>/en-br/</code> English in Brazil (английский в Бразилии)</p>
-                <ul>
-                  <li>Personal loan (персональный кредит)</li>
-                  <li>Negativado (кредит для плохой истории)</li>
-                  <li>Consignado (кредит с удержанием из зарплаты/пенсии)</li>
-                  <li>FGTS, MEI, Pix</li>
-                </ul>
-              </div>
-
-              <div class="box">
-                <h3>United States market (рынок США)</h3>
-                <p><code>/en-us/</code> English in USA (английский в США)</p>
-                <p><code>/es-us/</code> Spanish in USA (испанский в США)</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="box note">
-            <h3>Rules</h3>
-            <p><strong>GLOBAL</strong> = между странами или над странами.</p>
-            <p><strong>MARKET</strong> = локальные финансовые продукты внутри одной страны.</p>
-            <p><strong>LANGUAGE</strong> = версия одного рынка, а не отдельный рынок.</p>
+            </aside>
           </div>
         </section>
-      </div>
-    </main>
+
+        <section class="shell section" aria-labelledby="markets-title">
+          <div class="section-head">
+            <div>
+              <h2 id="markets-title">Markets (локальные рынки)</h2>
+              <p class="section-note">Each market can have several language versions.</p>
+            </div>
+          </div>
+          <div class="market-list">
+            <a class="market-row" href="/es-mx/">
+              <span>
+                <strong>Mexico (Мексика)</strong>
+                <span>Loans, cards, accounts, companies, calculators, guides.</span>
+              </span>
+              <span class="locales">
+                <span class="locale-chip">/es-mx/</span>
+                <span class="locale-chip">/en-mx/</span>
+              </span>
+            </a>
+            <a class="market-row" href="/pt-br/">
+              <span>
+                <strong>Brazil (Бразилия)</strong>
+                <span>Personal loans, negativado, consignado, FGTS, MEI, Pix.</span>
+              </span>
+              <span class="locales">
+                <span class="locale-chip">/pt-br/</span>
+                <span class="locale-chip">/en-br/</span>
+              </span>
+            </a>
+            <a class="market-row" href="/en-us/">
+              <span>
+                <strong>United States (США)</strong>
+                <span>Credit cards, bank accounts, mortgages, insurance, investments.</span>
+              </span>
+              <span class="locales">
+                <span class="locale-chip">/en-us/</span>
+                <span class="locale-chip">/es-us/</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <section class="shell section" aria-labelledby="tasks-title">
+          <div class="section-head">
+            <div>
+              <h2 id="tasks-title">Financial tasks (финансовые задачи)</h2>
+              <p class="section-note">These sections become local inside each market.</p>
+            </div>
+          </div>
+          <div class="grid-4">
+            <a class="card" href="/es-mx/prestamos/">
+              <strong>Loans (кредиты)</strong>
+              <span>Personal, online, fast, business, and local credit products.</span>
+            </a>
+            <a class="card" href="/es-mx/tarjetas/">
+              <strong>Cards (карты)</strong>
+              <span>Credit, debit, prepaid, cashback, limits, and fees.</span>
+            </a>
+            <a class="card" href="/es-mx/cuentas/">
+              <strong>Accounts (счета)</strong>
+              <span>Bank accounts, digital accounts, savings, and maintenance fees.</span>
+            </a>
+            <a class="card" href="/es-mx/empresas/">
+              <strong>Companies (компании)</strong>
+              <span>Banks, lenders, fintechs, insurers, and local legal entities.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="shell section" aria-labelledby="global-title">
+          <div class="section-head">
+            <div>
+              <h2 id="global-title">Global layer (глобальный слой)</h2>
+              <p class="section-note">Products that are above countries or connect countries.</p>
+            </div>
+          </div>
+          <div class="grid-3">
+            <a class="card route" href="/en/money-transfers/us-to-mx/">
+              <strong>Money transfers (денежные переводы)</strong>
+              <span>Canonical corridors like USA to Mexico, with local entrances from both markets.</span>
+            </a>
+            <a class="card route" href="/en/currency-converter/usd-to-mxn/">
+              <strong>Currency converter (валютный конвертер)</strong>
+              <span>Currency pairs, exchange rates, reference tables, and conversion tools.</span>
+            </a>
+            <a class="card route" href="/en/companies/bbva/">
+              <strong>Global companies (глобальные компании)</strong>
+              <span>One global brand page connected to local market presences and offers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="shell section" aria-labelledby="trust-title">
+          <div class="section-head">
+            <div>
+              <h2 id="trust-title">Trust layer (доверие)</h2>
+              <p class="section-note">Financial pages need transparent rules and limits.</p>
+            </div>
+          </div>
+          <div class="trust-strip">
+            <a class="card soft-blue" href="/en/methodology/">
+              <strong>Methodology (методология)</strong>
+              <span>How products, providers, rates, and offers are compared.</span>
+            </a>
+            <a class="card soft-green" href="/en/editorial-policy/">
+              <strong>Editorial policy (редакционная политика)</strong>
+              <span>How content is researched, reviewed, updated, and corrected.</span>
+            </a>
+            <a class="card soft-amber" href="/en/affiliate-disclosure/">
+              <strong>Affiliate disclosure (раскрытие партнерств)</strong>
+              <span>How Kredly can earn money without changing organic rankings.</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="shell footer">
+        <span>kredly. Global layer for cross-border finance. Market layer for local products.</span>
+      </footer>
+    </div>
   </body>
 </html>
