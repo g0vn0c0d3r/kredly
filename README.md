@@ -1,4 +1,4 @@
-# Kredly Micro Strategy
+# Микро-стратегия Kredly
 
 Финальная рабочая логика: язык стоит первым, страна стоит вторым, все локальные продукты живут внутри страны.
 
@@ -15,12 +15,12 @@
 /en/india/money-transfers/to-germany/
 ```
 
-## Global Structure
+## Общая структура
 
 ```text
 KREDLY
 │
-├── GLOBAL LANGUAGE LAYER
+├── ГЛОБАЛЬНЫЙ ЯЗЫКОВОЙ СЛОЙ
 │   глобальный языковой слой: то, что не зависит от страны проживания
 │
 │   ├── /
@@ -39,7 +39,7 @@ KREDLY
 │   ├── /en/calculators/           универсальные калькуляторы
 │   └── /en/guides/                общие гайды
 │
-└── COUNTRY LAYER
+└── СТРАНОВОЙ СЛОЙ
     локальный слой: все, что зависит от страны
 
     └── /en/india/
@@ -55,29 +55,29 @@ KREDLY
         ├── calculators/           локальные калькуляторы
         ├── guides/                локальные гайды
         └── money-transfers/       переводы из этой страны
-            ├── to-germany/        India → Germany
-            ├── to-uae/            India → UAE
-            ├── to-uk/             India → UK
-            └── to-canada/         India → Canada
+            ├── to-germany/        India → Germany (Индия → Германия)
+            ├── to-uae/            India → UAE (Индия → ОАЭ)
+            ├── to-uk/             India → UK (Индия → Великобритания)
+            └── to-canada/         India → Canada (Индия → Канада)
 ```
 
-## Page Type Table
+## Таблица типов страниц
 
-| Тип страницы | URL pattern | Пример | Индексация | Что делает |
+| Тип страницы | URL-шаблон | Пример | Индексация | Что делает |
 | --- | --- | --- | --- | --- |
-| Homepage (главная) | `/` | `/` | Да | Ведет в языки, страны, продукты и глобальные инструменты. |
-| Language home (языковая главная) | `/{language}/` | `/en/` | Да | Глобальный вход на выбранном языке. |
-| Global catalog (глобальный каталог) | `/{language}/{global-section}/` | `/en/countries/` | Да | Каталог стран, брендов, гайдов, валют или переводов. |
-| Country home (страна) | `/{language}/{country}/` | `/en/india/` | Да | Главная страница страны со всеми локальными направлениями. |
-| Country product (продукт страны) | `/{language}/{country}/{product}/` | `/en/india/loans/` | Да | Коммерческий раздел страны: кредиты, карты, счета, страховки. |
-| Country company catalog (компании страны) | `/{language}/{country}/companies/` | `/en/india/companies/` | Да | Все банки, кредиторы, страховщики, fintech-компании страны. |
-| Local company page (локальная компания) | `/{language}/{country}/companies/{brand}/` | `/en/india/companies/hdfc-bank/` | Да | Описание, продукты, рейтинг, отзывы, альтернативы компании в стране. |
-| Money transfer hub (переводы страны) | `/{language}/{country}/money-transfers/` | `/en/india/money-transfers/` | Да | Разводящая страница переводов страны: исходящие, входящие, провайдеры. |
-| Transfer corridor (коридор перевода) | `/{language}/{from-country}/money-transfers/to-{destination}/` | `/en/india/money-transfers/to-germany/` | Только сильные | Точная страница маршрута: India → Germany. |
-| Rare corridor (редкий коридор) | tool state / query | `/en/money-transfers/?from=india&to=laos` | Нет | Работает в инструменте, но не идет в sitemap. |
-| Global company (глобальный бренд) | `/{language}/companies/{brand}/` | `/en/companies/wise/` | Да | Общая страница международного бренда без привязки к одной стране. |
+| Главная | `/` | `/` | Да | Ведет в языки, страны, продукты и глобальные инструменты. |
+| Языковая главная | `/{language}/` | `/en/` | Да | Глобальный вход на выбранном языке. |
+| Глобальный каталог | `/{language}/{global-section}/` | `/en/countries/` | Да | Каталог стран, брендов, гайдов, валют или переводов. |
+| Главная страны | `/{language}/{country}/` | `/en/india/` | Да | Главная страница страны со всеми локальными направлениями. |
+| Продукт страны | `/{language}/{country}/{product}/` | `/en/india/loans/` | Да | Коммерческий раздел страны: кредиты, карты, счета, страховки. |
+| Компании страны | `/{language}/{country}/companies/` | `/en/india/companies/` | Да | Все банки, кредиторы, страховщики и fintech-компании страны. |
+| Страница компании в стране | `/{language}/{country}/companies/{brand}/` | `/en/india/companies/hdfc-bank/` | Да | Описание, продукты, рейтинг, отзывы, альтернативы компании в стране. |
+| Хаб переводов страны | `/{language}/{country}/money-transfers/` | `/en/india/money-transfers/` | Да | Разводящая страница переводов страны: исходящие, входящие, провайдеры. |
+| Коридор перевода | `/{language}/{from-country}/money-transfers/to-{destination}/` | `/en/india/money-transfers/to-germany/` | Только сильные | Точная страница маршрута: India → Germany (Индия → Германия). |
+| Редкий коридор | состояние инструмента / параметры | `/en/money-transfers/?from=india&to=laos` | Нет | Работает в инструменте, но не идет в sitemap. |
+| Глобальный бренд | `/{language}/companies/{brand}/` | `/en/companies/wise/` | Да | Общая страница международного бренда без привязки к одной стране. |
 
-## Why This Structure
+## Почему такая структура
 
 1. **Язык отдельно, страна отдельно.**
    `/en/india/` читается проще, чем `/en-in/`. В URL сразу видно: страница на English (английский), страна India (Индия).
@@ -94,7 +94,7 @@ KREDLY
    ```
 
 3. **Переводы не надо держать отдельным верхним слоем в URL.**
-   Логически переводы остаются cross-border (международные), но физически они живут внутри страны-отправителя:
+   Логически переводы остаются международными, но физически они живут внутри страны-отправителя:
 
    ```text
    /en/india/money-transfers/to-germany/
@@ -103,7 +103,7 @@ KREDLY
    Это значит:
 
    ```text
-   language: English (английский)
+   язык: English (английский)
    from: India (Индия)
    to: Germany (Германия)
    ```
@@ -118,7 +118,7 @@ KREDLY
 
    У них разные отправители, провайдеры, условия, способы оплаты и поисковый интент.
 
-5. **Country transfer hub закрывает широкий спрос.**
+5. **Страновой хаб переводов закрывает широкий спрос.**
    Страница:
 
    ```text
@@ -128,34 +128,34 @@ KREDLY
    должна закрывать запросы типа:
 
    ```text
-   India money transfers
-   send money to India
-   money transfer India
-   transfer providers India
+   India money transfers (денежные переводы Индия)
+   send money to India (отправить деньги в Индию)
+   money transfer India (денежный перевод Индия)
+   transfer providers India (провайдеры переводов Индия)
    ```
 
    На ней должны быть:
 
    ```text
    /en/india/money-transfers/
-   ├── send money to India
-   ├── send money from India
-   ├── popular outgoing routes
-   ├── popular incoming routes
-   ├── providers
-   ├── ratings
-   ├── reviews
-   ├── fees / speed overview
+   ├── отправить деньги в Индию
+   ├── отправить деньги из Индии
+   ├── популярные исходящие направления
+   ├── популярные входящие направления
+   ├── провайдеры
+   ├── рейтинги
+   ├── отзывы
+   ├── комиссии и скорость
    └── FAQ
-   ```
+```
 
 6. **Коридоры индексируются только по спросу.**
    Не надо сразу создавать все пары стран. Редкие комбинации должны работать в инструменте, но не попадать в индекс.
 
-## Money Transfers
+## Денежные переводы
 
 ```text
-MONEY TRANSFERS
+ДЕНЕЖНЫЕ ПЕРЕВОДЫ
 │
 ├── /en/money-transfers/
 │   общий каталог переводов
@@ -164,59 +164,59 @@ MONEY TRANSFERS
 │   страна-хаб
 │
 ├── /en/india/money-transfers/to-germany/
-│   India → Germany
+│   India → Germany (Индия → Германия)
 │
 └── /en/germany/money-transfers/to-india/
-    Germany → India
+    Germany → India (Германия → Индия)
 ```
 
-### Country Transfer Hub
+### Страновой хаб переводов
 
 ```text
 /en/india/money-transfers/
 │
-├── Main intent
-│   └── Send money to India
+├── главный интент
+│   └── send money to India (отправить деньги в Индию)
 │
-├── Popular outgoing routes
-│   ├── India → UAE
-│   ├── India → Germany
-│   ├── India → UK
-│   └── India → Canada
+├── популярные исходящие направления
+│   ├── India → UAE (Индия → ОАЭ)
+│   ├── India → Germany (Индия → Германия)
+│   ├── India → UK (Индия → Великобритания)
+│   └── India → Canada (Индия → Канада)
 │
-├── Popular incoming routes
-│   ├── UAE → India
-│   ├── Germany → India
-│   ├── UK → India
-│   └── Canada → India
+├── популярные входящие направления
+│   ├── UAE → India (ОАЭ → Индия)
+│   ├── Germany → India (Германия → Индия)
+│   ├── UK → India (Великобритания → Индия)
+│   └── Canada → India (Канада → Индия)
 │
-├── Providers
-├── Provider ratings
-├── Reviews
-├── Fees and speed overview
-├── How to compare providers
+├── провайдеры
+├── рейтинги провайдеров
+├── отзывы
+├── комиссии и скорость
+├── как сравнивать провайдеров
 └── FAQ
 ```
 
-### Corridor Page
+### Страница коридора
 
 ```text
 /en/india/money-transfers/to-germany/
 │
-├── India → Germany
-├── amount selector
-├── provider comparison
-├── fees
-├── speed
-├── payment methods
-├── payout methods
-├── provider ratings
-├── reviews
+├── India → Germany (Индия → Германия)
+├── выбор суммы
+├── сравнение провайдеров
+├── комиссии
+├── скорость
+├── способы оплаты
+├── способы получения
+├── рейтинги провайдеров
+├── отзывы
 ├── FAQ
-└── methodology
+└── методология
 ```
 
-## Language Versions
+## Языковые версии
 
 Для сильных страниц можно делать языковые версии. Но язык не должен ломать структуру страны.
 
@@ -255,44 +255,44 @@ Spain → Mexico
 └── /es/spain/money-transfers/to-mexico/
 ```
 
-## Indexing Rules
+## Правила индексации
 
 Для старта можно взять 50 стран.
 
 ```text
-50 countries
+50 стран
 │
-├── English country pages
-│   └── 50 pages
+├── страницы стран на English (английском)
+│   └── 50 страниц
 │
-├── English country transfer hubs
-│   └── 50 pages
+├── хабы переводов стран на English (английском)
+│   └── 50 страниц
 │
-└── English corridor pages
-    └── max 50 × 49 = 2450 pages
+└── коридорные страницы на English (английском)
+    └── максимум 50 × 49 = 2450 страниц
 ```
 
 Но все 2450 коридоров сразу индексировать не надо.
 
 ```text
-Start index:
-├── 50 country homes
-├── 50 money transfer hubs
-├── core product categories by country
-└── 300-700 strong corridor pages
+Стартовый индекс:
+├── 50 главных страниц стран
+├── 50 хабов денежных переводов
+├── основные продуктовые категории по странам
+└── 300-700 сильных коридорных страниц
 
 Noindex:
-└── rare corridor combinations inside the tool
+└── редкие комбинации коридоров внутри инструмента
 ```
 
-## What Not To Do
+## Что не делать
 
 ```text
 Не использовать /en-mx/ как базовую модель.
-Не смешивать language и country в одном префиксе.
+Не смешивать язык и страну в одном префиксе.
 Не делать /en-us/ и /en-de/ для переводов.
 Не создавать все 150 × 149 × languages коридоры в индекс.
-Не делать reviews отдельным дублем сайта.
+Не делать отзывы отдельным дублем сайта.
 Не использовать underscores в URL.
 ```
 
@@ -306,9 +306,9 @@ Noindex:
 не /en-in/money-transfers/to-germany/
 ```
 
-## Sources
+## Источники
 
 ```text
 sources/pro-gpt-architecture-recommendation.txt
-сырой внешний черновик от Pro GPT, сохранен как reference, не как финальная схема
+сырой внешний черновик от Pro GPT, сохранен как справочный источник, не как финальная схема
 ```
