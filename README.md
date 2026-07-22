@@ -47,14 +47,14 @@ KREDLY
 └── 3. CROSS-BORDER LAYER
     международные коридоры: то, что связывает две страны
 
-    ├── /en-us/money-transfers/to-mexico/
-    │   USA to Mexico (США → Мексика)
+    ├── /en/india/money-transfers/
+    │   India transfer hub (страница переводов Индии)
     │
-    ├── /es-us/envios-de-dinero/a-mexico/
-    │   USA to Mexico, Spanish (США → Мексика, испанский)
+    ├── /en/india/money-transfers/to-germany/
+    │   India to Germany (Индия → Германия)
     │
-    ├── /es-mx/envios-de-dinero/a-estados-unidos/
-    │   Mexico to USA (Мексика → США)
+    ├── /en/germany/money-transfers/to-india/
+    │   Germany to India (Германия → Индия)
     │
     └── international providers
         Wise, Western Union, Remitly, MoneyGram
@@ -143,9 +143,10 @@ CURRENCY PAIR
 /es/conversor-de-divisas/usd-a-mxn/
 
 MONEY TRANSFER CORRIDOR
-/en-us/money-transfers/to-mexico/
-/es-us/envios-de-dinero/a-mexico/
-/es-mx/envios-de-dinero/a-estados-unidos/
+/en/india/money-transfers/to-germany/
+/en/germany/money-transfers/to-india/
+/es/mexico/money-transfers/to-guatemala/
+/pt/brazil/money-transfers/to-portugal/
 
 GLOBAL COMPANY
 /en/companies/bbva/
@@ -153,6 +154,93 @@ GLOBAL COMPANY
 LOCAL COMPANY
 /es-mx/empresas/bbva/
 /es-mx/empresas/bbva/prestamo-personal/
+```
+
+## Money Transfers Micro Strategy
+
+```text
+Для денежных переводов используем отдельную URL-логику.
+Не /en-us/ и не /en-de/.
+
+Формула:
+/{language}/{from-country}/money-transfers/to-{destination}/
+
+Почему:
+├── language                  язык страницы
+├── from-country              страна отправления
+└── to-destination            страна назначения
+```
+
+```text
+ENGLISH EXAMPLE
+
+/en/india/money-transfers/
+│   разводящая страница страны
+│
+├── /en/india/money-transfers/to-germany/
+│   India → Germany
+│
+├── /en/india/money-transfers/to-uae/
+│   India → UAE
+│
+└── /en/india/money-transfers/to-uk/
+    India → UK
+
+/en/germany/money-transfers/
+│   разводящая страница страны
+│
+└── /en/germany/money-transfers/to-india/
+    Germany → India
+```
+
+```text
+Что есть на country transfer hub:
+
+/en/india/money-transfers/
+├── популярные исходящие направления
+│   ├── India → UAE
+│   ├── India → Germany
+│   └── India → UK
+│
+├── популярные входящие направления
+│   ├── UAE → India
+│   ├── Germany → India
+│   └── UK → India
+│
+├── провайдеры
+├── рейтинги
+├── отзывы
+├── комиссии / скорость в целом
+└── FAQ
+```
+
+```text
+Языки для сильного коридора:
+
+India → Germany
+├── /en/india/money-transfers/to-germany/
+│   English (английский)
+│
+├── /hi/india/money-transfers/to-germany/
+│   Hindi (хинди), язык страны отправления
+│
+└── /de/india/money-transfers/to-germany/
+    German (немецкий), язык страны назначения
+```
+
+```text
+Правило индексации:
+
+50 стран на English:
+├── 50 country transfer hubs
+└── максимум 50 × 49 = 2450 corridor pages
+
+На старте:
+├── все 50 country transfer hubs
+└── только 300-700 сильных corridor pages
+
+Редкие пары:
+└── доступны в инструменте, но noindex и не в sitemap
 ```
 
 ## Правила
