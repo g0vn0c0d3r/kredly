@@ -28,8 +28,6 @@ KREDLY
 │   │
 │   ├── /en/                       English (английский)
 │   ├── /es/                       Spanish (испанский)
-│   ├── /fr/                       French (французский)
-│   ├── /pt/                       Portuguese (португальский)
 │   │
 │   ├── /en/countries/             страны
 │   ├── /en/products/              продукты
