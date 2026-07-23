@@ -9,10 +9,10 @@
 Пример:
 
 ```text
-/en/india/loans/
-/en/india/credit-cards/
-/en/india/money-transfers/
-/en/india/money-transfers/to-germany/
+/en/mexico/loans/
+/en/mexico/credit-cards/
+/en/mexico/money-transfers/
+/en/mexico/money-transfers/to-canada/
 ```
 
 ## Общая структура
@@ -31,11 +31,12 @@ KREDLY
 │   │
 │   ├── /en/countries/             страны
 │   │   ├── popular countries      популярные страны
-│   │   │   ├── India              /en/india/
-│   │   │   ├── Mexico             /en/mexico/
-│   │   │   ├── Germany            /en/germany/
-│   │   │   ├── Philippines        /en/philippines/
-│   │   │   └── UAE                /en/uae/
+│   │   │   ├── Mexico (Мексика)       /en/mexico/
+│   │   │   ├── Colombia (Колумбия)    /en/colombia/
+│   │   │   ├── Peru (Перу)            /en/peru/
+│   │   │   ├── Philippines (Филиппины)
+│   │   │   │   /en/philippines/
+│   │   │   └── UAE (ОАЭ)              /en/uae/
 │   │   ├── by region              по регионам
 │   │   └── all countries          все страны
 │   │
@@ -48,14 +49,19 @@ KREDLY
 │   │
 │   ├── /en/money-transfers/       общий каталог переводов
 │   │   ├── popular destinations   популярные страны назначения
-│   │   │   ├── to India           /en/india/money-transfers/
-│   │   │   ├── to Mexico          /en/mexico/money-transfers/
-│   │   │   └── to Philippines     /en/philippines/money-transfers/
+│   │   │   ├── to Mexico (в Мексику)
+│   │   │   │   /en/mexico/money-transfers/
+│   │   │   ├── to Philippines (на Филиппины)
+│   │   │   │   /en/philippines/money-transfers/
+│   │   │   └── to Colombia (в Колумбию)
+│   │   │       /en/colombia/money-transfers/
 │   │   ├── popular corridors      популярные коридоры
-│   │   │   ├── Germany → India    /en/germany/money-transfers/to-india/
-│   │   │   ├── UAE → India        /en/uae/money-transfers/to-india/
-│   │   │   └── Canada → Philippines
-│   │   │       /en/canada/money-transfers/to-philippines/
+│   │   │   ├── Canada → Mexico (Канада → Мексика)
+│   │   │   │   /en/canada/money-transfers/to-mexico/
+│   │   │   ├── Spain → Mexico (Испания → Мексика)
+│   │   │   │   /en/spain/money-transfers/to-mexico/
+│   │   │   └── Mexico → Canada (Мексика → Канада)
+│   │   │       /en/mexico/money-transfers/to-canada/
 │   │   └── all transfer routes    все направления через инструмент
 │   │
 │   ├── /en/currency-converter/    валютный конвертер
@@ -78,7 +84,7 @@ KREDLY
 └── СТРАНОВОЙ СЛОЙ
     локальный слой: все, что зависит от страны
 
-    └── /en/india/
+    └── /en/mexico/
         ├── loans/                 кредиты
         ├── credit-cards/          кредитные карты
         ├── bank-accounts/         банковские счета
@@ -90,11 +96,20 @@ KREDLY
         ├── companies/             компании в стране
         ├── calculators/           локальные калькуляторы
         ├── guides/                локальные гайды
-        └── money-transfers/       переводы из этой страны
-            ├── to-germany/        India → Germany (Индия → Германия)
-            ├── to-uae/            India → UAE (Индия → ОАЭ)
-            ├── to-uk/             India → UK (Индия → Великобритания)
-            └── to-canada/         India → Canada (Индия → Канада)
+        └── money-transfers/       хаб переводов Мексики
+            ├── входящие направления
+            │   ├── United States → Mexico (США → Мексика)
+            │   │   /en/united-states/money-transfers/to-mexico/
+            │   ├── Canada → Mexico (Канада → Мексика)
+            │   │   /en/canada/money-transfers/to-mexico/
+            │   └── Spain → Mexico (Испания → Мексика)
+            │       /en/spain/money-transfers/to-mexico/
+            │
+            └── исходящие направления
+                ├── to-united-states/
+                │   Mexico → United States (Мексика → США)
+                ├── to-canada/     Mexico → Canada (Мексика → Канада)
+                └── to-spain/      Mexico → Spain (Мексика → Испания)
 ```
 
 ## Таблица типов страниц
@@ -105,19 +120,19 @@ KREDLY
 | Языковая главная | `/{language}/` | `/en/` | Да | Глобальный вход на выбранном языке. |
 | Глобальный каталог | `/{language}/{global-section}/` | `/en/countries/` | Да | Каталог стран, продуктов, брендов, гайдов, валют или переводов. |
 | Глобальный продуктовый каталог | `/{language}/products/{product}/` | `/en/products/loans/` | Да | Объясняет продукт как категорию и ведет в страны, где этот продукт сравнивается. |
-| Главная страны | `/{language}/{country}/` | `/en/india/` | Да | Главная страница страны со всеми локальными направлениями. |
-| Продукт страны | `/{language}/{country}/{product}/` | `/en/india/loans/` | Да | Коммерческий раздел страны: кредиты, карты, счета, страховки. |
-| Компании страны | `/{language}/{country}/companies/` | `/en/india/companies/` | Да | Все банки, кредиторы, страховщики и fintech-компании страны. |
-| Страница компании в стране | `/{language}/{country}/companies/{brand}/` | `/en/india/companies/hdfc-bank/` | Да | Описание, продукты, рейтинг, отзывы, альтернативы компании в стране. |
-| Хаб переводов страны | `/{language}/{country}/money-transfers/` | `/en/india/money-transfers/` | Да | Разводящая страница переводов страны: исходящие, входящие, провайдеры. |
-| Коридор перевода | `/{language}/{from-country}/money-transfers/to-{destination}/` | `/en/india/money-transfers/to-germany/` | Только сильные | Точная страница маршрута: India → Germany (Индия → Германия). |
-| Редкий коридор | состояние инструмента / параметры | `/en/money-transfers/?from=india&to=laos` | Нет | Работает в инструменте, но не идет в sitemap. |
+| Главная страны | `/{language}/{country}/` | `/en/mexico/` | Да | Главная страница страны со всеми локальными направлениями. |
+| Продукт страны | `/{language}/{country}/{product}/` | `/en/mexico/loans/` | Да | Коммерческий раздел страны: кредиты, карты, счета, страховки. |
+| Компании страны | `/{language}/{country}/companies/` | `/en/mexico/companies/` | Да | Все банки, кредиторы, страховщики и fintech-компании страны. |
+| Страница компании в стране | `/{language}/{country}/companies/{brand}/` | `/en/mexico/companies/bbva/` | Да | Описание, продукты, рейтинг, отзывы, альтернативы компании в стране. |
+| Хаб переводов страны | `/{language}/{country}/money-transfers/` | `/en/mexico/money-transfers/` | Да | Разводящая страница переводов страны: исходящие, входящие, провайдеры. |
+| Коридор перевода | `/{language}/{from-country}/money-transfers/to-{destination}/` | `/en/mexico/money-transfers/to-canada/` | Только сильные | Точная страница маршрута: Mexico → Canada (Мексика → Канада). |
+| Редкий коридор | состояние инструмента / параметры | `/en/money-transfers/?from=mexico&to=laos` | Нет | Работает в инструменте, но не идет в sitemap. |
 | Глобальный бренд | `/{language}/companies/{brand}/` | `/en/companies/wise/` | Да | Общая страница международного бренда без привязки к одной стране. |
 
 ## Почему такая структура
 
 1. **Язык отдельно, страна отдельно.**
-   `/en/india/` читается проще, чем `/en-in/`. В URL сразу видно: страница на English (английский), страна India (Индия).
+   `/en/mexico/` читается проще, чем `/en-mx/`. В URL сразу видно: страница на English (английский), страна Mexico (Мексика).
 
 2. **Глобальные продукты нужны как навигация, а не как коммерческий дубль.**
    Верхний раздел:
@@ -134,18 +149,18 @@ KREDLY
    Все продукты страны лежат рядом:
 
    ```text
-   /en/india/loans/
-   /en/india/credit-cards/
-   /en/india/insurance/
-   /en/india/companies/
-   /en/india/money-transfers/
+   /en/mexico/loans/
+   /en/mexico/credit-cards/
+   /en/mexico/insurance/
+   /en/mexico/companies/
+   /en/mexico/money-transfers/
    ```
 
    То есть:
 
    ```text
    /en/products/loans/    каталог категории
-   /en/india/loans/       сравнение кредитов в Индии
+   /en/mexico/loans/      сравнение кредитов в Мексике
    ```
 
 4. **Страны, переводы и валюты в верхнем слое раскрываются через популярные входы.**
@@ -159,61 +174,62 @@ KREDLY
 
    Так главная структура остается понятной, но пользователь сразу видит живые входы в самые важные разделы.
 
-5. **Переводы не надо держать отдельным верхним слоем в URL.**
-   Логически переводы остаются международными, но физически они живут внутри страны-отправителя:
+5. **Сначала идет страновой хаб переводов.**
+   Страница:
 
    ```text
-   /en/india/money-transfers/to-germany/
+   /en/mexico/money-transfers/
+   ```
+
+   закрывает широкий спрос вокруг Мексики:
+
+   ```text
+   Mexico money transfers (денежные переводы Мексика)
+   send money to Mexico (отправить деньги в Мексику)
+   send money from Mexico (отправить деньги из Мексики)
+   money transfer Mexico (денежный перевод Мексика)
+   transfer providers Mexico (провайдеры переводов Мексика)
+   ```
+
+   На ней должны быть:
+
+   ```text
+   /en/mexico/money-transfers/
+   ├── отправить деньги в Мексику
+   ├── отправить деньги из Мексики
+   ├── популярные входящие направления
+   ├── популярные исходящие направления
+   ├── провайдеры
+   ├── рейтинги
+   ├── отзывы
+   ├── комиссии и скорость
+   └── FAQ
+   ```
+
+6. **Потом идут коридоры переводов.**
+   Переводы не надо держать отдельным верхним слоем в URL. Логически они международные, но физически живут внутри страны-отправителя:
+
+   ```text
+   /en/mexico/money-transfers/to-canada/
    ```
 
    Это значит:
 
    ```text
    язык: English (английский)
-   from: India (Индия)
-   to: Germany (Германия)
+   from: Mexico (Мексика)
+   to: Canada (Канада)
    ```
 
-6. **Обратное направление не дублируется.**
-   India → Germany и Germany → India это разные страницы:
+7. **Обратное направление не дублируется.**
+   Mexico → Canada и Canada → Mexico это разные страницы:
 
    ```text
-   /en/india/money-transfers/to-germany/
-   /en/germany/money-transfers/to-india/
+   /en/mexico/money-transfers/to-canada/
+   /en/canada/money-transfers/to-mexico/
    ```
 
    У них разные отправители, провайдеры, условия, способы оплаты и поисковый интент.
-
-7. **Страновой хаб переводов закрывает широкий спрос.**
-   Страница:
-
-   ```text
-   /en/india/money-transfers/
-   ```
-
-   должна закрывать запросы типа:
-
-   ```text
-   India money transfers (денежные переводы Индия)
-   send money to India (отправить деньги в Индию)
-   money transfer India (денежный перевод Индия)
-   transfer providers India (провайдеры переводов Индия)
-   ```
-
-   На ней должны быть:
-
-   ```text
-   /en/india/money-transfers/
-   ├── отправить деньги в Индию
-   ├── отправить деньги из Индии
-   ├── популярные исходящие направления
-   ├── популярные входящие направления
-   ├── провайдеры
-   ├── рейтинги
-   ├── отзывы
-   ├── комиссии и скорость
-   └── FAQ
-```
 
 8. **Коридоры индексируются только по спросу.**
    Не надо сразу создавать все пары стран. Редкие комбинации должны работать в инструменте, но не попадать в индекс.
@@ -223,38 +239,46 @@ KREDLY
 ```text
 ДЕНЕЖНЫЕ ПЕРЕВОДЫ
 │
-├── /en/money-transfers/
-│   общий каталог переводов
+├── /en/mexico/money-transfers/
+│   страновой хаб переводов Мексики
+│   │
+│   ├── входящие направления
+│   │   ├── United States → Mexico (США → Мексика)
+│   │   │   /en/united-states/money-transfers/to-mexico/
+│   │   ├── Canada → Mexico (Канада → Мексика)
+│   │   │   /en/canada/money-transfers/to-mexico/
+│   │   └── Spain → Mexico (Испания → Мексика)
+│   │       /en/spain/money-transfers/to-mexico/
+│   │
+│   └── исходящие направления
+│       ├── /en/mexico/money-transfers/to-united-states/
+│       │   Mexico → United States (Мексика → США)
+│       ├── /en/mexico/money-transfers/to-canada/
+│       │   Mexico → Canada (Мексика → Канада)
+│       └── /en/mexico/money-transfers/to-spain/
+│           Mexico → Spain (Мексика → Испания)
 │
-├── /en/india/money-transfers/
-│   страна-хаб
-│
-├── /en/india/money-transfers/to-germany/
-│   India → Germany (Индия → Германия)
-│
-└── /en/germany/money-transfers/to-india/
-    Germany → India (Германия → Индия)
+└── /en/money-transfers/
+    общий каталог и инструмент всех направлений
 ```
 
 ### Страновой хаб переводов
 
 ```text
-/en/india/money-transfers/
+/en/mexico/money-transfers/
 │
 ├── главный интент
-│   └── send money to India (отправить деньги в Индию)
-│
-├── популярные исходящие направления
-│   ├── India → UAE (Индия → ОАЭ)
-│   ├── India → Germany (Индия → Германия)
-│   ├── India → UK (Индия → Великобритания)
-│   └── India → Canada (Индия → Канада)
+│   └── send money to Mexico (отправить деньги в Мексику)
 │
 ├── популярные входящие направления
-│   ├── UAE → India (ОАЭ → Индия)
-│   ├── Germany → India (Германия → Индия)
-│   ├── UK → India (Великобритания → Индия)
-│   └── Canada → India (Канада → Индия)
+│   ├── United States → Mexico (США → Мексика)
+│   ├── Canada → Mexico (Канада → Мексика)
+│   └── Spain → Mexico (Испания → Мексика)
+│
+├── популярные исходящие направления
+│   ├── Mexico → United States (Мексика → США)
+│   ├── Mexico → Canada (Мексика → Канада)
+│   └── Mexico → Spain (Мексика → Испания)
 │
 ├── провайдеры
 ├── рейтинги провайдеров
@@ -267,9 +291,9 @@ KREDLY
 ### Страница коридора
 
 ```text
-/en/india/money-transfers/to-germany/
+/en/mexico/money-transfers/to-canada/
 │
-├── India → Germany (Индия → Германия)
+├── Mexico → Canada (Мексика → Канада)
 ├── выбор суммы
 ├── сравнение провайдеров
 ├── комиссии
@@ -287,16 +311,13 @@ KREDLY
 Для сильных страниц можно делать языковые версии. Но язык не должен ломать структуру страны.
 
 ```text
-India → Germany
+Mexico → Canada
 │
-├── /en/india/money-transfers/to-germany/
+├── /en/mexico/money-transfers/to-canada/
 │   English (английский)
 │
-├── /hi/india/money-transfers/to-germany/
-│   Hindi (хинди), язык страны отправления
-│
-└── /de/india/money-transfers/to-germany/
-    German (немецкий), язык страны назначения
+└── /es/mexico/money-transfers/to-canada/
+    Spanish (испанский)
 ```
 
 Стартовое правило по языкам:
@@ -304,13 +325,11 @@ India → Germany
 ```text
 Для country hubs:
 ├── English (английский)
-├── основной язык страны
-└── дополнительные топ-языки только по спросу
+└── Spanish (испанский), если страна или аудитория связана с испанским
 
 Для corridor pages:
 ├── English (английский)
-├── язык страны отправления
-└── язык страны назначения
+└── Spanish (испанский), если есть спрос на испанском
 ```
 
 Если языки совпадают, дубль не делаем.
@@ -357,7 +376,7 @@ Noindex:
 Не использовать /en-mx/ как базовую модель.
 Не смешивать язык и страну в одном префиксе.
 Не делать /en-us/ и /en-de/ для переводов.
-Не создавать все 150 × 149 × languages коридоры в индекс.
+Не создавать все 150 × 149 × языков коридоры в индекс.
 Не делать отзывы отдельным дублем сайта.
 Не использовать underscores в URL.
 ```
@@ -365,11 +384,11 @@ Noindex:
 Лучше:
 
 ```text
-/en/india/credit-cards/
-не /en/india/credit_cards/
+/en/mexico/credit-cards/
+не /en/mexico/credit_cards/
 
-/en/india/money-transfers/to-germany/
-не /en-in/money-transfers/to-germany/
+/en/mexico/money-transfers/to-canada/
+не /en-mx/money-transfers/to-canada/
 ```
 
 ## Источники
